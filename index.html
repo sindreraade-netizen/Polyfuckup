@@ -93,14 +93,14 @@ a{color:var(--wine);font-weight:700}
 .tavle{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .tavle li{position:relative;background:#fff;border-radius:16px;overflow:hidden;min-height:58px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 14px;animation:opp .4s both}
 .tavle li>*{position:relative}
-.tavle .fyll{position:absolute;inset:0 auto 0 0;background:var(--soft);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.tavle .fyll{position:absolute;top:0;bottom:0;left:0;background:var(--soft);transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .tavle .nr{font:400 25px/1 var(--disp)}
 .tavle .hvem{font-weight:800;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tavle .hvem small{font-weight:700;font-size:13px;margin-left:6px}
 .opp{color:var(--ok)}.ned{color:#a3001f}
 .tavle .sum{text-align:right;font:400 23px/1 var(--disp)}
 .tavle .sum small{display:block;font:700 13px/1.2 Figtree,sans-serif;color:var(--ok);margin-top:3px}
-.tavle li.meg::after{content:"";position:absolute;inset:0;border:3px solid var(--wine);border-radius:16px}
+.tavle li.meg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border:3px solid var(--wine);border-radius:16px}
 @keyframes opp{from{transform:translateY(24px);opacity:0}}
 
 .pall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;margin-top:8px}
@@ -109,18 +109,41 @@ a{color:var(--wine);font-weight:700}
 .pall .s{font-weight:700;font-size:14px;margin:2px 0 6px}
 .pall .kloss{border-radius:14px 14px 0 0;color:#fff;font:400 44px/1 var(--disp);padding-top:14px;transform-origin:bottom;animation:vokse .7s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes vokse{from{transform:scaleY(0)}}
-.konf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.konf{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
 .konf i{position:absolute;top:-20px;width:11px;height:16px;border-radius:2px;animation:fall 2.8s linear both}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .brett{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:700;width:max-content;max-width:92vw;z-index:9;text-align:center}
-@media(min-width:900px){
- .stor #app{max-width:1120px;gap:22px}
- .stor .sitat{font-size:clamp(38px,4.4vw,60px)}.stor .rolle{font-size:24px}.stor .boble{padding:34px 38px 40px}
- .stor .p{font-size:22px}.stor .stemmer{font-size:22px}
- .stor .lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
- .stor .kode{font-size:112px}.stor .qr{width:270px}
- .stor .brikke{font-size:21px;padding:11px 20px}
- .stor .bunn{width:420px;align-self:center}
+.antall{border:0;margin:0;padding:0}.antall legend{font-weight:700;padding:0;margin:0 auto 8px}
+.antall div{display:flex;gap:8px;justify-content:center}.antall button{flex:1;max-width:90px;min-height:48px;border:0;border-radius:14px;background:#fff;font-weight:800;font-size:17px}
+.antall button[aria-pressed=true]{background:var(--ink);color:#fff}
+.vent{font-weight:700}.brikke.ferdig{background:var(--ok)}
+.fk .rolle{margin-bottom:2px}.gjentatt{font-weight:800;font-size:18px;line-height:1.3}.forkl{margin-top:8px}.obs{color:#a3001f}
+.sitat.lang{font-size:clamp(22px,6.2vw,29px)}
+/* TV: alt måles i skjermhøyde, så det fyller skjermen uten rulling. Marg i kanten tåler TV-er som beskjærer bildet. */
+@media(min-width:760px) and (orientation:landscape){
+ .stor #app{max-width:none;height:100vh;min-height:0;padding:3.6vh 4.5vw;gap:2.6vh;overflow:hidden}
+ .stor .topp{font-size:3vh;min-height:5vh}.stor .topp button{min-height:5vh;font-size:3vh}
+ .stor .lobby{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center}
+ .stor .lobby .kort{padding:3vh 2vw;border-radius:3vh;font-size:2.9vh}.stor .kode{font-size:15vh}.stor .qr{width:36vh;margin-top:1.5vh}
+ .stor #ant{font-size:5.4vh!important}.stor .brikker{gap:1.2vh;margin-top:2vh}.stor .brikke{font-size:3vh;padding:1vh 2.2vh;min-height:0}
+ .stor .antall{margin-top:4vh}.stor .antall legend{font-size:2.8vh}.stor .antall button{font-size:3vh;min-height:7vh;max-width:9vw}
+ .stor .bunn{display:flex;align-items:center;gap:3vw}.stor .bunn .btn{width:auto;min-width:26vw;min-height:9vh;font-size:3.6vh;border-radius:2vh}
+ .stor .vent{font-size:3vh}.stor .feil{font-size:2.6vh;min-height:0}
+ .stor .klar h1{font-size:8vh!important}.stor .klar .tall{font-size:44vh}.stor .klar p:not(.tall){font-size:4.5vh!important}
+ .stor .tid{height:2.2vh;flex:none}.stor .boble{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3vh 4vw;border-radius:4vh;margin-bottom:2.5vh;min-height:0}
+ .stor .boble .rolle{font-size:4.4vh}.stor .sitat{font-size:9.4vh;line-height:1.12;margin-top:1.5vh}.stor .sitat.lang{font-size:7.4vh}
+ .stor .barboks{padding:1.4vh 1vw;flex:none}.stor .bar{height:13vh;gap:.5vw}.stor .p{height:10.5vh;font-size:3.6vh}.stor .p.on{height:13vh}.stor .stemmer{font-size:3.6vh;gap:.5vw;min-height:4.4vh}
+ .stor #sv{font-size:3.2vh!important}.stor #hv{margin-top:-1.4vh}.stor #hv .brikke{font-size:2.5vh;padding:.7vh 1.8vh}
+ .stor .fk{flex:1;min-height:0;display:grid;grid-template-columns:25vw minmax(0,1fr);column-gap:3vw;align-content:center;padding:2vh 3vw;border-radius:4vh}.stor .fk>*{grid-column:2}.stor .grow{display:none}.stor .bunn{margin-top:auto}
+ .stor .fk>.fasit{grid-column:1;grid-row:1/span 6;flex-direction:column;justify-content:center;margin:0;gap:1.5vh}.stor .fasit h2{font-size:4.4vh;text-align:center;line-height:1.1}.stor .fasit .merke{width:20vh;height:20vh;font-size:7vh}
+ .stor .fk .rolle{font-size:3.4vh}.stor .gjentatt{font-size:5.4vh;line-height:1.15}.stor .forkl{font-size:3.4vh;margin-top:1.2vh}
+ .stor .blinkere{font-size:3.6vh;font-weight:800;color:var(--ok);background:#fff;border-radius:2vh;padding:1.2vh 2vw;margin-left:auto}
+ .stor .leder{font-size:9vh}.stor .leder+p{font-size:3.6vh!important}
+ .stor .tavle{gap:1.1vh}.stor .tavle li{min-height:7.6vh;padding:.6vh 2vw;grid-template-columns:5vw minmax(0,1fr) auto;border-radius:1.8vh}
+ .stor .tavle .nr{font-size:4.4vh}.stor .tavle .hvem{font-size:3.7vh}.stor .tavle .hvem small{font-size:2.6vh}.stor .tavle .sum{font-size:4vh;display:flex;align-items:baseline;gap:1vw}.stor .tavle .sum small{font-size:2.5vh}
+ .stor .pall{width:62vw;margin:0 auto;gap:1.4vw;align-items:end}.stor .pall .n{font-size:4.4vh}.stor .pall .s{font-size:3vh}.stor .pall .kloss{font-size:10vh;min-height:14vh;padding-top:1.5vh}
+ .stor .pall div:nth-child(2) .kloss{min-height:38vh}.stor .pall div:nth-child(1) .kloss{min-height:27vh}.stor .pall div:nth-child(3) .kloss{min-height:18vh}
+ .stor .pall~.tavle{display:none}.stor .brett{font-size:3vh}
 }
 </style>
 <main id="app"></main>
@@ -129,340 +152,988 @@ a{color:var(--wine);font-weight:700}
 
 <script>
 /* ── INNHOLD ─────────────────────────────────────────────────────────────
-   Legg til nye sitater her. a = parti-nummer i PARTI (0 = Rødt … 8 = Frp).
-   r = stilling, c = kort kontekst (kan være tom), t = ordrett sitat,
-   w = hvem og når, e = forklaring, u = lenke til kilden, s = kildens navn. */
-const SITATER=[
-{a:1,r:"Finansminister",c:"",t:"Det er lenge siden jeg kjøpte israelske varer",w:"Kristin Halvorsen (SV), januar 2006",e:"Hun støttet SVs boikottkampanje på tvers av regjeringens politikk, og beklaget dagen etter.",u:"https://www.dagbladet.no/nyheter/boikotter-israel/66170368",s:"Dagbladet"},
-{a:2,r:"Utenriksminister",c:"om Gabons president",t:"… nå skal du møte Bongo fra Kongo",w:"Thorbjørn Jagland (Ap), 2001",e:"Han gjenga på TV 2 det han sa at folk i Utenriksdepartementet gikk rundt og sa om president Omar Bongo. Uttalelsen fikk mye kritikk.",u:"https://www.nrk.no/urix/ti-pinlige-diplomatiske-oyeblikk-1.15447642",s:"NRK"},
-{a:3,r:"Forsknings- og høyere utdanningsminister",c:"etter å ha kjøpt våpenaksjer",t:"Jeg burde åpenbart ikke vært til stede da regjeringen behandlet dette spørsmålet",w:"Ola Borten Moe (Sp), juli 2023",e:"Regjeringen behandlet en ammunisjonskontrakt med Nammo, delvis eid av Kongsberg Gruppen, der han nettopp hadde kjøpt aksjer. Han gikk av samme dag som saken ble kjent.",u:"https://www.altinget.no/helse/artikkel/forskningsministeren-innroemmer-alvorlige-habilitetsbrudd",s:"Altinget"},
-{a:8,r:"Folkehelseminister",c:"",t:"[Folk skal få] røyke, drikke og spise så mye rødt kjøtt de bare vil",w:"Sylvi Listhaug (Frp), mai 2019",e:"Hun sa det til NRK få dager etter at hun ble statsråd. Kreftforeningen reagerte kraftig. Listhaug svarte at folk skal kunne ta informerte valg.",u:"https://www.nrk.no/norge/folkehelseminister-listhaug-blaser-i-_moralpolitiet__-_-la-folk-royke_-drikke-og-spise-rodt-kjott-1.14539286",s:"NRK"}
+   Én linje per sak: [parti, stilling, kontekst, tekst, forklaring, kilde, søkeord]
+   parti: 0 Rødt, 1 SV, 2 Ap, 3 Sp, 4 MDG, 5 Venstre, 6 KrF, 7 Høyre, 8 Frp.
+   Ordrette sitater står i «». Kontekst, forklaring og kilde kan være tomme ("").
+   Uten kilde lager fasiten en søkelenke av søkeordene. */
+const SAKER = [
+    [0, "Partileder", "", "Bøtelagt for solbrilletyveri på flyplassen", "3000 kroner i bot etter et tyveri på Gardermoen i 2023. Han gikk av som leder noen uker senere.", "https://www.dagsavisen.no/nyheter/innenriks/2023/07/01/moxnes-om-solbrillesaken-jeg-vil-si-unnskyld/", ""],
+    [0, "Ungdomsleder", "", "Stemplet Støre og Stoltenberg som terrorister", "Sagt i en video fra 2024, etter en demonstrasjon. Partiledelsen reagerte og ventet en beklagelse.", "https://www.aftenbladet.no/meninger/leder/i/Oonx9k/roed-ungdom-lederen-beklager-men-de-uansvarlige-og-farlige-holdningene-hun-ga-uttrykk-for-deles-av-flere-i-partiet", ""],
+    [0, "Partileder", "", "Fikk ikke strøket «kommunisme» fra partiprogrammet", "Lederen tapte avstemningen på landsmøtet i 2019.", "https://www.nrk.no/norge/moxnes-tapte-kampen-om-a-fjerne-_kommunisme_-fra-rodts-program-1.14547026", ""],
+    [0, "Eks-partileder", "", "Bot på 15.000 for fem tyverier i matbutikk", "Sakene ble kjent høsten 2023, etter at han hadde gått av.", "https://www.nrk.no/nyheter/bjornar-moxnes-tatt-for-tyveri-1.16467747", ""],
+    [0, "Stortingspolitiker", "", "Truet en kritiker med Hells Angels", "Meldingene ble sendt på Messenger i påsken 2026. Han beklaget og tok selvkritikk.", "https://www.aftenposten.no/norge/politikk/i/zOOv85/mimir-kristjansson-om-truende-meldinger-skammet-meg", ""],
+    [0, "Stortingspolitiker", "i melding til en kritiker", "«Kom hit, så banker jeg deg opp»", "Han beklaget uforbeholdent og fikk en reprimande av partiet.", "https://www.nettavisen.no/nyheter/m-mir-kristj-nsson-anmeldt-etter-trusler/s/5-95-2966516", ""],
+    [0, "Partileder", "", "Ville ikke utelukke en væpnet revolusjon", "Fra et intervju i 2019. Han sa samtidig at han ville ha en demokratisk endring av samfunnet.", "https://www.dagbladet.no/nyheter/ingen-jaevla-kommunist/71057779", ""],
+    [0, "Eldre partiprogram", "", "Mente at borgerskapet måtte avvæpnes i en revolusjon", "Slike formuleringer er senere tatt ut av programmet.", "", "Rødt partiprogram revolusjon borgerskapet avvæpnes"],
+    [0, "Ungdomsleder", "", "Laget ironisk video om drapet på Charlie Kirk", "En lokal folkevalgt i eget parti tok sterk avstand fra videoen i 2025.", "https://www.agderposten.no/nyheter/n/Gypn5B/lokalprofil-tar-avstand-fra-fra-ru-lederens-uttalelse", ""],
+    [0, "Landsmøte", "", "Stemte ned penger fra en lettkledd kalender", "Partiet kalte «Sexy sosialister»-kalenderen sexistisk i november 2026.", "https://www.dagsavisen.no/nyheter/verken-rodt-eller-sv-vil-ha-penger-fra-sexy-kalender/10625627", ""],
+    [0, "Ungdomsparti", "", "Ga egen partiledelse medskyld i drapstrusler", "Partisekretæren avviste store deler av kritikken.", "https://livecenter.norkon.net/frame/hamararbeiderblad/21037/sports?p=lc-9353791-21037-hamararbeiderblad", ""],
+    [1, "Statsråd", "", "Ga 13,5 millioner til en stiftelse han selv hadde styrt", "Han gikk av i 2012 og sa at han burde ha meldt seg inhabil.", "https://www.nrk.no/norge/lysbakken-ga-millioner-til-reform-1.8022643", ""],
+    [1, "Partisekretær", "om en lettkledd valgkampkalender", "«Sosialisme har alltid vært sexy»", "Noen dager senere sa partiet nei til pengene likevel.", "https://www.fagbladet.no/nyheter/sv-snur-om-sexy-kalender-avviser-pengestotten/763869", ""],
+    [1, "Partiledelse", "", "Sa først ja, så nei til penger fra «Sexy sosialister»", "Snuoperasjonen tok bare noen dager i november 2026.", "https://www.fagbladet.no/nyheter/vurderer-a-melde-seg-ut-av-sv-etter-sexy-sosialist-kalender/764005", ""],
+    [1, "Partileder", "", "Ville beholde pengene fra en lettkledd kalender", "⚠ Bygger på TV 2s kilder. Partiledelsen var delt.", "https://www.tv2.no/nyheter/kirsti-bergsto-ville-ta-imot-pengene-fra-sexy-sosialister/19418867/", ""],
+    [1, "Statsråd", "", "Felt av pengestøtte til eget ungdomsparti", "Departementet ga 154.000 kroner. Statsråden gikk av i 2012.", "https://www.nettavisen.no/nyheter/her-er-lysbakken-pa-plass-i-stortinget/s/12-95-3350237", ""],
+    [1, "Statsråd", "", "Ville stramme inn korrupsjonsreglene, falt selv på penger til venner", "Han gikk av i 2012 etter bråk om habilitet.", "https://www.nrk.no/norge/ville-stramme-inn-korrupsjonsregler-1.8023589", ""],
+    [1, "Samepolitisk leder", "", "Forlot partiet og anklaget det for rasistiske strukturer", "Hun meldte seg ut i oktober 2026.", "https://inyheter.no/12/10/2026/samisk-oppror-i-sv-rasistiske-strukturer/", ""],
+    [1, "Partileder", "", "Lovet å gå av uten full barnehagedekning, trakk løftet", "Løftet ble trukket høsten 2006.", "https://en.wikipedia.org/wiki/Kristin_Halvorsen", ""],
+    [1, "Statsråd", "", "Måtte gå etter å ha tiet om bånd til det nye barneombudet", "Saken felte statsråden i februar 2008.", "", "barneombudssaken 2008 statsråd gikk av"],
+    [1, "Avsatt statsråd", "", "Trøstet seg med god helse og dårlig hukommelse", "Sagt da statsråden mistet jobben i 2007.", "", "Djupedal avgang god helse dårlig hukommelse"],
+    [1, "Finansminister", "", "«Det er lenge siden jeg kjøpte israelske varer»", "Hun støttet en boikottkampanje i 2006, på tvers av regjeringens politikk, og beklaget dagen etter.", "https://www.dagbladet.no/nyheter/boikotter-israel/66170368", ""],
+    [2, "Eks-statsminister", "", "Siktet for grov korrupsjon etter Epstein-avsløringene", "⚠ Ikke dømt. Han nekter straffskyld, og saken var under etterforskning høsten 2026.", "https://www.nrk.no/nyheter/okokrim_-epstein-etterforskning-pagar-fortsatt-1.18020323", ""],
+    [2, "Eks-statsråd", "", "Lånte penger privat av Jeffrey Epstein", "⚠ Han er siktet for medvirkning til grov korrupsjon, men ikke dømt. Han nekter straffskyld.", "https://www.rights.no/2026/02/kameraderiets-koblinger-i-det-politisk-plasserte-toppsjiktet/", ""],
+    [2, "Eks-politiker og ambassadør", "", "Korrupsjonssiktet etter kontakt med Epstein", "⚠ Ikke dømt. Hun nekter straffskyld, og saken var under etterforskning høsten 2026.", "https://www.fvn.no/norgeogverden/i/vr5OQL/oekokrim-etterforsker-mona-juul-og-terje-roed-larsen", ""],
+    [2, "Kulturminister", "", "Delte ut verv til venner", "Hun gikk av i juni 2023, etter å ha gitt verv til folk hun var inhabil overfor.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [2, "Statsminister", "", "Drømte høyt om en gammeldags husmor hjemme", "Et gammelt utsagn som fortsatt siteres.", "https://www.dagbladet.no/kultur/jeg-har-ikke-sagt-det-for-men-gjentar-det-gjerne/65210783", ""],
+    [2, "Lokalpolitiker", "om en statsråd", "«Jævla rasistkjerring»", "", "", "Ap-politiker \"rasistkjerring\" statsråd"],
+    [2, "Lokalpolitiker", "", "Lignet en statsråd med Hitlers propagandaminister", "", "", "Ap-politiker sammenlignet statsråd Goebbels"],
+    [2, "Eks-statsminister", "i e-post til Epstein fra Albania", "«Extraordinary girls»", "E-posten er fra mai 2012 og ble kjent i 2026.", "https://www.dagbladet.no/nyheter/jagland-i-epstein-mail-extraordinary-girls/84175966", ""],
+    [2, "Eks-statsminister", "", "Planla ferie på Epsteins øy", "⚠ Han avviser at han noen gang var på øya.", "https://www.tv2.no/nyheter/dette-vet-vi-om-epsteins-norske-forbindelser/18523342/", ""],
+    [2, "Eks-statsminister", "", "Delte en intern spøk om knekkebrød med Epstein", "VG fant over 1500 meldinger mellom de to.", "https://inyheter.no/16/03/2026/vg-analyse-rod-larsen-blant-epsteins-mest-kontaktede-over-5800-meldinger/", ""],
+    [2, "Eks-statsråd", "", "Utvekslet 5881 meldinger med Epstein", "Tallet er fra VGs gjennomgang i mars 2026.", "https://inyheter.no/16/03/2026/vg-analyse-rod-larsen-blant-epsteins-mest-kontaktede-over-5800-meldinger/", ""],
+    [2, "Eks-statsråd", "etter et besøk på Epsteins øy", "«Totalt unik»", "⚠ Gjengitt av et debattnettsted, ut fra e-poster fra 2011.", "https://www.rights.no/2026/02/kameraderiets-koblinger-i-det-politisk-plasserte-toppsjiktet/", ""],
+    [2, "Fylkesordfører", "", "Nakenbildene hans ble vurdert som en sikkerhetsrisiko", "", "", "fylkesordfører nakenbilder sikkerhetsrisiko Ap"],
+    [2, "Fylkesordfører", "", "Gikk av etter hemmelig forhold til gruppelederen", "Han sa selv at han burde ha vært åpen om det. Saken er fra 2026.", "https://www.altinget.no/artikkel/fylkesordfoereren-i-telemark-gaar-av-etter-forhold-til-partikollega", ""],
+    [2, "Nestleder", "", "Falt på metoo-varsler", "Han gikk av i januar 2018. Han beklaget upassende oppførsel, men avviste seksuell trakassering.", "https://no.wikipedia.org/wiki/Trond_Giske", ""],
+    [2, "Partitopp", "", "Comebacket røk på seks sekunder bardans", "⚠ Kvinnen på videoen kalte dansen uproblematisk.", "https://www.dagbladet.no/nyheter/seks-sekunder-som-avgjorde-giskes-skjebne/70799766", ""],
+    [2, "Helseminister", "", "Sparket etter fusk i masteroppgaven", "Hun mistet jobben våren 2024.", "", "Kjerkol masteroppgave fusk gikk av"],
+    [2, "Stortingspresident", "", "Hadde gratis pendlerbolig og egen bolig 29 km unna", "Hun gikk av høsten 2021.", "", "stortingspresident pendlerbolig 29 kilometer gikk av"],
+    [2, "Arbeidsminister", "", "Fikk skattefritak for et rom hun aldri bodde i", "Hun gikk av i mars 2022.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [2, "Utenriksminister", "", "Visste ikke om alle ektemannens rundt 100 aksjehandler", "Hun mistet jobben i oktober 2023.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [2, "Statsråd", "", "Ga styreverv til en nær venn og beholdt jobben", "Hun innrømmet at habiliteten ble håndtert for sent og for dårlig.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [2, "Utenriksminister", "", "Spøkte om å dra i skjørtet under en endeløs bordtale", "Talen ble holdt av et annet lands president.", "", "Jagland president bordtale skjørtekanten"],
+    [2, "Forbrukerminister", "", "Skyldte på egne byråkrater og fikk sparken", "Saken er fra 1988.", "", "forbrukerminister 1988 avgang skyldte på embetsverket"],
+    [2, "Partitopp", "", "Fikk råd om å danse med flest mulig partimenn", "", "https://www.dagbladet.no/kultur/jeg-har-ikke-sagt-det-for-men-gjentar-det-gjerne/65210783", ""],
+    [2, "Statsminister", "", "Lovet å ikke love noe", "⚠ Fra en humorsamling, så ordlyden er usikker.", "", "statsminister \"lover egentlig ingenting\" sitat"],
+    [2, "Statsminister", "", "«Det er typisk norsk å være god»", "Fra nyttårstalen 1992.", "", "\"typisk norsk å være god\" nyttårstale"],
+    [2, "Partitopp", "", "«Dette stiller jeg meg uforståelig til»", "⚠ Ofte sitert, men opphavet er usikkert.", "", "Jagland \"stiller jeg meg uforståelig til\""],
+    [2, "Utenriksminister", "om Gabons president", "«… nå skal du møte Bongo fra Kongo»", "Han gjenga på TV 2 i 2001 det han sa at kolleger i departementet pleide å si.", "https://www.nrk.no/urix/ti-pinlige-diplomatiske-oyeblikk-1.15447642", ""],
+    [3, "Forsvarsminister", "", "Hadde som 50-åring et forhold til en kvinne på 18", "Han gikk av i april 2022 og sa at han angret.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [3, "Ordførerkandidat", "", "Sidestilte muslimer med trelim", "Han fikk en tydelig advarsel fra partiet i 2019 og beklaget innleggene.", "https://www.nrk.no/tromsogfinnmark/sp-politiker-beskyldes-for-a-spre-rasisme-_-far-advarsel-fra-eget-parti-1.14676472", ""],
+    [3, "Eks-statsråd", "", "Ga reindriften skylden for svak vekst i Tromsø", "Utspillet kom i 2025. Hun beklaget og sa at hun ikke er rasist.", "", "Borch reindrift Tromsø vekst utspill 2025"],
+    [3, "Eks-partileder", "", "Antydet at eget parti var blitt brunt", "", "", "tidligere Sp-leder partiet brunt kritikk"],
+    [3, "Eks-ungdomsleder", "", "«I Norge passer ulven best som utstoppet»", "Tittelen på et blogginnlegg som skapte reaksjoner.", "https://www.nettavisen.no/nyheter/her-hagler-det-inn-reaksjoner-etter-at-sp-sandra-blogget/3734366.html", ""],
+    [3, "Eks-ungdomsleder", "", "Nektet for at norsk ulv finnes", "Hun mente at ulven i Norge er finsk-russisk.", "https://www.nettavisen.no/nyheter/her-hagler-det-inn-reaksjoner-etter-at-sp-sandra-blogget/3734366.html", ""],
+    [3, "Hyttetur", "", "Ti menn, én grov sexmelding til eks-lederen, null tilståelser", "Åtte av de ti var sentrale i partiet. Saken ble henlagt i 2018.", "https://www.vg.no/nyheter/i/ddBbyq/sex-meldingen-som-ryster-senterpartiet", ""],
+    [3, "Forskningsminister", "", "Hadde skrevet av i egen masteroppgave", "Hun gikk av i januar 2024.", "https://www.altinget.no/digital/artikkel/sandra-borch-innroemmer-alkoholproblem-faar-massiv-stoette", ""],
+    [3, "Kommunalminister", "", "Kysset en ansatt etter sommerfesten", "Han innrømmet dårlig dømmekraft i 2023. Den ansatte sa at hun ikke hadde følt ubehag.", "https://www.nrk.no/norge/politikerne-som-matte-ga-1.16724808", ""],
+    [3, "Eks-statsråd", "", "Dømt for to tilfeller av fyllekjøring", "30 dager betinget fengsel i 2026. Hun tilsto og uttrykte anger.", "https://www.dagbladet.no/nyheter/domt-for-promillekjoring/84279597", ""],
+    [3, "Finansminister", "", "Spådde bedre råd for folk midt i prisveksten", "", "", "Vedum vanlige familier bedre råd statsbudsjett prisvekst"],
+    [3, "Finansminister", "", "Skyldte på EU-regler, men tok feil", "", "", "Vedum lønnsstøtte EU-regler feil"],
+    [3, "Partileder", "", "Hyllet Islands EU-nei under borgfreden etter kongens død", "Han fikk kritikk for å bryte borgfreden høsten 2026.", "https://www.dagbladet.no/a/85093612", ""],
+    [3, "Toppkandidat", "", "Misunte reineierne erstatning på vegne av sauebønder", "", "", "Sp stortingskandidat reindrift erstatning sauebønder 2025"],
+    [3, "Stortingspolitiker", "", "Splittet partiet med en kronikk om kjønn", "", "", "Sp stortingsrepresentant kronikk kjønn 2022 splittet"],
+    [3, "Forskningsminister", "etter å ha kjøpt våpenaksjer", "«Jeg burde åpenbart ikke vært til stede da regjeringen behandlet dette spørsmålet»", "Saken gjaldt en ammunisjonskontrakt i 2023. Han gikk av samme dag som den ble kjent.", "https://www.altinget.no/helse/artikkel/forskningsministeren-innroemmer-alvorlige-habilitetsbrudd", ""],
+    [4, "Partitopp", "", "Tok 58 flyreiser på to og et halvt år", "Faktisk.no sjekket et bilde som påsto 53 turer. Stortingets tall viste 58.", "https://www.faktisk.no/artikkel/sa-mye-har-mdg-politikeren-floyet-pa-to-ar/112753", ""],
+    [4, "Partiprofil", "", "Ville flytte taxfree-spriten fra flyet til toget", "", "", "MDG taxfree tog fly forslag"],
+    [4, "Kommunekandidat", "", "Spurte om velgerne til et annet parti er idioter eller fascister", "Hun trakk seg fra listen i desember 2026.", "https://www.dagbladet.no/nyheter/kalte-frp-velgere-fascister-trekker-seg/85547975", ""],
+    [4, "Partitopper", "", "Fløy til landsstyremøtet, mens lederen tok tog og buss", "", "", "MDG landsstyremøte fly partitopper tog buss"],
+    [4, "Politiker", "", "Raste over dyre flybilletter", "Prisen var 18.000 kroner.", "", "MDG-politiker flybilletter 18.000 kroner"],
+    [4, "Partitopp", "", "Refset dieselbiler, men kjørte diesel selv", "⚠ Svak kilde. Bør sjekkes før dere stoler på den.", "", "MDG-topp kjørte dieselbil"],
+    [4, "Talsperson", "", "Angret på sitt eget veiultimatum", "Det gjaldt E18 i Oslo-området.", "", "MDG E18 ultimatum angrer"],
+    [4, "Byråd", "", "Fikk mistillit etter milliardsprekk i vannprosjekt", "Hele byrådet gikk av i juni 2021.", "https://www.dagbladet.no/nyheter/raymond-refser-mdg-topper/73913126", ""],
+    [4, "Byråd", "", "Fikk ansvar for deler av nær 250.000 brudd på arbeidstid", "Bruddene gjaldt etater under to byråder fra ulike partier.", "", "Oslo kommune 250.000 brudd arbeidsmiljøloven byråd"],
+    [4, "Avsatt byråd", "", "Beskrev seg selv som sjenert og konfliktsky", "", "", "Lan Marie Berg sjenert konfliktsky intervju"],
+    [4, "Partileder", "om kritikken av en byråd", "«Mugne, patriarkalske fordommer»", "Skrevet på Facebook før mistilliten i 2021.", "https://www.aftenposten.no/oslo/i/x3KlrR/kraftig-provosert-av-innlegg-om-lan-marie-berg-for-droeyt", ""],
+    [4, "Partiveteran", "kommentar til støtte for en byråd", "«Vær ydmyk, kvinne»", "", "", "Rasmus Hansson \"Vær ydmyk, kvinne\" VG"],
+    [4, "Fylkestopp", "", "Sluttet fordi partiet var for opptatt av rovdyr", "Hun trakk seg som talsperson i Hedmark i 2016.", "https://www.nrk.no/innlandet/hedmark-leder-trekker-seg-i-protest-mot-mdgs-rovdyrpolitikk-1.13196090", ""],
+    [4, "Lokallagsleder", "", "Presset ut etter å ha tvilt på klimaendringene", "Partisekretæren sa at han ikke lenger var ønsket som tillitsvalgt.", "https://fritanke.no/nyheter/ikke-onsket-som-tillitsvalgt-i-miljopartiet-de-gronne/19.9447", ""],
+    [4, "Eks-ungdomsleder", "", "Ga opp klimakampen", "Han fortalte i 2025 at han hadde trukket seg helt ut av politikken.", "https://inyheter.no/29/07/2025/mdg-profilene-rommer-partiet-jeg-har-gitt-opp/", ""],
+    [5, "Partileder", "", "Jaktet Pokémon under en forsvarshøring", "Saken fra 2016 gikk verden rundt.", "https://www.nrk.no/video/279164", ""],
+    [5, "Ungdomsparti", "", "Stemte for lovlige bordeller", "Vedtatt på landsmøtet i 2008.", "https://www.vg.no/nyheter/innenriks/i/wW6jn/unge-venstre-vil-legalisere-narkotika-og-bordeller-sponheim-umodent-og-userioest", ""],
+    [5, "Ungdomsparti", "", "Ville likestille khat med alkohol", "Vedtatt på landsmøtet i 2008.", "https://www.vg.no/nyheter/innenriks/i/wW6jn/unge-venstre-vil-legalisere-narkotika-og-bordeller-sponheim-umodent-og-userioest", ""],
+    [5, "Ungdomsparti", "", "Sa ja til flerkoneri", "⚠ Kildene er kommentarer fra politiske motstandere.", "https://revolusjon.no/kommentarer/petit/naturligvis", ""],
+    [5, "Ungdomsparti", "ville forby", "«Ihjelslåing av grisunger»", "Vedtatt i den politiske plattformen i 2024.", "https://www.liberaleren.no/2024/10/26/unge-venstres-politiske-plattform/", ""],
+    [5, "Ungdomsparti", "", "Tok til orde for et weed-monopol", "Fra et intervju før valget i 2021.", "https://www.aftenposten.no/norge/politikk/i/0G9rmE/ti-kjappe-med-unge-venstre-det-er-mye-tryggere-aa-ha-et-weed-monopol", ""],
+    [5, "Partitopper", "", "Ville vurdere et narkomonopol for hasj og LSD", "Landsmøtet sa nei med knapt flertall i 2018.", "https://www.aftenposten.no/norge/politikk/i/gPOBnk/her-er-13-vedtak-det-er-greit-aa-faa-med-seg-fra-venstres-landsmoete-i-helgen", ""],
+    [5, "Partileder", "om egne ungdommer", "«Umodent og useriøst»", "De ville tillate bordeller og likestille khat med alkohol.", "https://www.vg.no/nyheter/innenriks/i/wW6jn/unge-venstre-vil-legalisere-narkotika-og-bordeller-sponheim-umodent-og-userioest", ""],
+    [5, "Stortingspolitiker", "om to politikere i et regjeringsparti", "«Brun propaganda»", "", "", "Raja \"brun propaganda\""],
+    [5, "Partiprofil", "", "«Hver mann sin høne»", "", "https://www.dagbladet.no/kultur/jeg-har-ikke-sagt-det-for-men-gjentar-det-gjerne/65210783", ""],
+    [5, "Eks-partileder", "om politiske motstandere", "«Pubertale piker og gutter»", "Sagt i en jubileumstale. Han forsvarte det som humor.", "https://www.dn.no/samfunn/sponheim-i-humorkrangel-i-hordaland/1-1-1613630?zephr_sso_ott=0KhEre", ""],
+    [5, "Partiprofil", "", "«Jeg sitter på Stortinget, ikke på Facebook»", "⚠ Gjengitt etter hukommelsen av en valganalytiker.", "https://www.aftenposten.no/norge/politikk/i/wgywP/mener-facebook-og-twitter-er-lokalpolitikernes-beste-venner", ""],
+    [6, "Partileder", "", "Fikk gratis bolig ved å være registrert på gutterommet", "Han gikk av høsten 2021.", "", "partileder pendlerbolig gutterommet foreldre folkeregistrert"],
+    [6, "Stortingspolitiker", "", "Foreslo å adoptere bort barnet i stedet for abort", "Fra en blogg i 2011. Han har senere sagt at han har endret mening.", "https://www.aftenposten.no/norge/politikk/i/WLP2eK/kjell-ingolf-ropstad-har-skapt-strid-med-abortuttalelser-foer", ""],
+    [6, "Ungdomsleder", "om å bære frem barn etter voldtekt", "«Jeg mener at man bør det»", "Hun presiserte senere at hun ikke vil ha et forbud.", "", "KrFU-leder abort voldtekt \"man bør det\""],
+    [6, "Nestleder", "", "«Klarer du å bære frem ett barn, klarer du to»", "Sagt i en NRK-debatt i januar 2019. Han kalte det senere krøkkete sagt.", "https://www.nrk.no/norge/ropstad-om-tvillingkommentaren_-_-krokkete-sagt-1.14388105", ""],
+    [6, "Eks-partileder", "", "Erkjente på TV at han ville utnytte boligordningen", "", "", "Ropstad innrømmet utnyttet pendlerboligordningen TV"],
+    [6, "Ordførerkandidat", "", "Nektet å si om homofili er synd", "Saken fra Bergen skapte bråk før valget i 2015.", "https://www.nrk.no/vestland/krever-homosvar-fra-krf-topp-i-bergen-1.12559757", ""],
+    [6, "Partileder", "", "Refset lokallag for Pride-støtte, mens partiet ga penger til Pride", "Saken er fra mars 2025.", "https://www.vl.no/nyheter/2025/03/22/refset-lokallag-for-a-signere-pride-brev-men-krf-gir-penger-til-pride-i-flere-byer/", ""],
+    [6, "Partileder", "", "Gikk i Pride, og medlemmer gikk ut av partiet", "Det skjedde i juni 2016.", "https://www.vl.no/nyheter/2016/06/23/krf-far-utmeldinger-etter-hareides-pride-deltagelse/", ""],
+    [6, "Lokalpolitiker", "", "Mente at Pride-flagget ekskluderer folk", "Fra en debatt om flagging på skoler i 2025.", "https://www.adressa.no/debatt/i/nyxj6B/svarer-krf-jeg-blir-helt-matt", ""],
+    [6, "Partitopp", "", "Refset en homovielse han selv hadde tiet om", "", "", "KrF homovielse visste om kritikk Høybråten"],
+    [6, "Statsminister", "", "Tegnet et «rosenrødt svart/hvitt-bilde»", "⚠ Fra en humorsamling, så ordlyden er usikker.", "", "\"rosenrødt svart/hvitt-bilde\" sitat statsminister"],
+    [6, "Statsminister", "", "Talte fra tusen og endte på tre", "⚠ Fra en humorsamling, så ordlyden er usikker.", "", "Bondevik \"tredje og siste gang\" sitat"],
+    [7, "Statsminister", "", "Ektemannen gjorde over 3600 aksjehandler i det skjulte", "Listen ble lagt frem i 2023. Hun innrømmet at hun hadde vært inhabil.", "https://e24.no/boers-og-finans/i/jlja6o/sindre-finnes-gjorde-over-3600-handler-mens-erna-solberg-var-statsminister", ""],
+    [7, "Statsminister", "", "Fikk 20.000 i bot for brudd på koronareglene", "Det gjaldt en 60-årsfeiring på Geilo i 2021. Hun beklaget og betalte.", "https://www.nrk.no/norge/solberg-beklager-og-vil-betale-boten-pa-20.000-kroner-1.15448983", ""],
+    [7, "Eks-utenriksminister", "", "Var på minst tre middager hos Epstein", "⚠ Han var ikke kjent siktet per mars 2026.", "", "Brende Epstein tre middager"],
+    [7, "Ungdomsleder", "", "Ti varsler om uønsket seksuell oppmerksomhet", "Han gikk av i 2018.", "", "Unge Høyre-leder varsler 2018 seksuell oppmerksomhet"],
+    [7, "Ordfører", "", "«Jeg synes ikke noe om Venezia. Det er altfor mye vann der.»", "", "https://www.aftenposten.no/norge/politikk/i/4ovo/her-er-sitatene-vi-ikke-glemmer-fra-2015", ""],
+    [7, "Statsråd", "", "Hyllet Tyskland som vår evige allierte", "⚠ Fra en humorsamling, så ordlyden er usikker.", "", "\"viktigste allierte\" Tyskland bestandig statsråd sitat"],
+    [7, "Lokalpolitiker", "", "Koblet et drap til «transideologi»", "Det gjaldt drapet på Charlie Kirk. Han slettet, beklaget og meldte seg ut av partiet.", "https://www.dagbladet.no/studio/nyhetsstudio/687?post=187712", ""],
+    [7, "Ordførerkandidat", "", "Ønsket seg Trump-badestrand på Gaza", "", "", "Høyre ordførerkandidat Gaza badestrand Trump"],
+    [7, "Statsminister", "", "Spilte Pokémon Go mens en partileder talte i Stortinget", "Hun ble tatt på bilde under trontaledebatten i 2016.", "https://www.nrk.no/kultur/erna-solberg-tok-fram-pokemon-go-i-stortingssalen-1.13164504", ""],
+    [7, "Eks-utenriksminister", "svar på ros fra Epstein", "«Lært fra den beste»", "Meldingen er fra desember 2018.", "https://www.tv2.no/nyheter/dette-vet-vi-om-epsteins-norske-forbindelser/18523342/", ""],
+    [7, "Eks-utenriksminister", "i melding til Epstein", "«Vi trenger ærlig talt en ny global arkitektur»", "De skrev om FN og verdensordenen.", "https://www.tv2.no/nyheter/dette-vet-vi-om-epsteins-norske-forbindelser/18523342/", ""],
+    [7, "Stortingspolitiker", "", "Narkosiktet, og startet med ecstasy på Ibiza", "Han innrømmet narkotikabruk i 2012 og trakk seg fra alle verv.", "https://www.nettavisen.no/nyheter/warloe-ruset-seg-annenhver-helg/s/12-95-3353369", ""],
+    [7, "Stortingspolitiker", "", "Ville endre narkopolitikken og innrømmet hasj samme dag", "Saken er fra 2014. Han trakk seg fra partivervene.", "https://www.dagbladet.no/nyheter/erik-skutle-trekker-seg-etter-narko-avsloring/61443346", ""],
+    [7, "Oslo-politiker", "", "Kom med rasistiske uttalelser på skjult mikrofon", "", "", "Oslo Høyre-politiker skjult mikrofon rasistiske uttalelser"],
+    [7, "Statsminister", "", "Ba folk lage flere barn, uten bruksanvisning", "Fra nyttårstalen 2019.", "", "nyttårstale 2019 \"Norge trenger flere barn\""],
+    [7, "Statsministerens ektemann", "om tusenvis av aksjehandler", "«En liten hobby»", "", "", "Finnes aksjehandel \"liten hobby\""],
+    [8, "Stortingspolitiker", "", "25.000 i bot for sexkjøp i Riga", "Han vedtok boten i 2011, men sa senere at det bare var massasje.", "https://www.nrk.no/vestfoldogtelemark/hoksrud-far-25.000-kroner-i-sex-bot-1.7804625", ""],
+    [8, "Partileder", "", "Mente at alle terrorister er muslimer", "", "", "Hagen \"alle terrorister\" muslimer uttalelse"],
+    [8, "Fiskeriminister", "", "Tok jobbmobilen med på ferie i Iran", "Han gikk av i 2018. PST vurderte risikoen som høy.", "https://www.tu.no/artikler/pst-sannsynlig-at-sandbergs-mobil-er-misbrukt-av-kina-og-iran/445644", ""],
+    [8, "Statsråd", "", "Hoppet i Middelhavet for å se verden som flyktning", "Hun hadde på seg redningsdrakt. Bildene fra 2016 gikk verden rundt.", "", "Listhaug Middelhavet redningsdrakt Lesvos 2016"],
+    [8, "Stortingspolitiker", "", "Delte metoo-varsler videre", "⚠ Svak kilde. Bør sjekkes før dere stoler på den.", "", "Frp stortingsrepresentant delte metoo-varsler trakk seg"],
+    [8, "Lokalleder", "om en video av innvandrere", "«Skyt dem!»", "", "", "Verdal Frp \"Skyt dem\" Facebook"],
+    [8, "Lokalpolitiker", "på partiets Facebook-side", "«Jeg er rasist»", "", "", "Elverum Frp \"Jeg er rasist\" Facebook"],
+    [8, "Lokalleder", "", "Kalte afrikanere neandertalere", "Han angret og slettet innlegg.", "https://www.utrop.no/Nyheter/Innenriks/25753", ""],
+    [8, "Lokalpolitiker", "om folk som ikke spiser svin", "«De nekter å spise sin egen rase»", "Hun beklaget uttalelsene i 2015.", "https://www.nettavisen.no/frp-politiker-karakteriserte-folk-som-apekatter-og-svin/s/12-95-3423131504", ""],
+    [8, "Lokalpolitiker", "fra talerstolen", "«Negerbarn»", "Han beklaget i kommunestyret i Sola i 2020.", "https://www.solabladet.no/sterke-reaksjoner-i-kommunestyret-etter-at-frp-politiker-sa-negerbarn-fra-talerstolen-jeg-beklager-det-la-ingen-vond-mening-bak-det/s/5-106-302988", ""],
+    [8, "Bystyrepolitiker", "om en kollega", "«En neger fra svarteste Afrika»", "Han beklaget til kollegaen, som godtok unnskyldningen. Saken er fra 2011.", "https://www.nrk.no/sorlandet/ap-mann-omtalt-som-neger-av-frp-1.7785773", ""],
+    [8, "Vararepresentant", "", "Omtalte afrikanere som apekatter", "Han slettet innlegget etter en halvtime i 2011.", "https://www.dt.no/nyheter/hurum/nyheter/frp-beston-kan-bli-ekskludert-etter-nettsjikane/s/2-2.1748-1.6598850", ""],
+    [8, "Gruppeleder", "om folk med regnbueflagg", "Ville «jage med øks»", "Han fikk betinget suspensjon i 2025. Han beklaget, men avviste at det var en trussel.", "https://www.vg.no/nyheter/i/Rz7lmx/frp-politiker-faar-betinget-suspensjon-etter-homofiendtlig-uttalelse", ""],
+    [8, "Lokalpolitiker", "", "Bekymret seg for at stadig flere blir homofile", "Ordføreren avbrøt innlegget i kommunestyret i 2025.", "https://www.nyhetssaker.no/artikler/13381b49-d906-4975-99ad-8b56e0a64098", ""],
+    [8, "Lokalpolitiker", "", "Kastet ut etter å ha lignet skeive med rundballer", "Partiet sa at det ikke lenger hadde tillit til ham.", "https://www.dagbladet.no/nyheter/sammenliknet-skeive-med-rundballer/81560359", ""],
+    [8, "Stortingspolitiker", "på Facebook", "«Vet ikke opp eller ned på en penis»", "Partilederen beklaget innleggene hans i 2024.", "https://www.nrk.no/tromsogfinnmark/per-willy-amundsen-far-kritikk-for-uttalelser-pa-facebook-1.16795828", ""],
+    [8, "Stortingskandidat", "", "Varslet for penisbilder til yngre partikvinner", "⚠ Han mente at flere av påstandene mot ham var feil.", "https://www.dagbladet.no/nyheter/beklaget-intimt-forhold---fikk-refs/74151954", ""],
+    [8, "Nestleder", "", "Talte i Stortinget etter tre akevitt", "⚠ Han innrømmet drikkingen i 2006, men nektet for å ha vært full.", "https://www.nrk.no/norge/drakk-for-stortingstale-1.1487566", ""],
+    [8, "Stortingspolitiker", "", "Beskyldte et annet parti for å spille offer etter 22. juli", "Sagt fra Stortingets talerstol.", "https://www.adressa.no/nyheter/trondelag/i/V1vJJV/per-sandbergs-politiske-karriere", ""],
+    [8, "Politisk rådgiver", "", "Vitset om voldtekt av menn på standup", "Han beklaget i 2016.", "https://www.dagsavisen.no/rogalandsavis/nyheter/2016/10/23/legger-seg-flat-etter-voldtekt-vitsing/", ""],
+    [8, "Lokalpolitiker", "i kommentarfeltet om en omstridt ungdomsleder", "«Han er verdt å ofre»", "Han beklaget i 2026 og sa at han ikke mente at noen burde dø.", "https://www.nrk.no/innlandet/frp-politiker-i-hardt-vaer-etter-kommentar-om-rod-ungdom-lederen-1.17857429", ""],
+    [8, "Visepresident på Stortinget", "", "Tatt for fyllekjøring i påsken", "Han gikk av i april 2026 og beklaget.", "https://www.thelocal.no/20260410/norwegian-parliaments-vice-president-resigns-after-drunk-driving-incident", ""],
+    [8, "Politiker", "", "Ville gå naken på Karl Johan mot voldtektsholdninger", "Hun reagerte på folk som gir ofrene skylden.", "https://www.nettavisen.no/nyheter/frp-politiker-vil-ga-naken-ned-karl-johan-for-voldtekssaken/s/12-95-3423111605", ""],
+    [8, "Partileder", "", "Brukte et falskt brev om islam i valgkampen", "«Mustafa-brevet» ble kjent i 1987.", "", "Mustafa-brevet 1987"],
+    [8, "Partileder", "advarte mot", "«Snikislamisering»", "Fra en tale i 2009.", "https://agendamagasin.no/kommentarer/hva-er-det-som-er-rasistisk-med-a-tegne-en-venstreradikal-svensk-iraner-som-en-apekatt/", ""],
+    [8, "Stortingspolitiker", "", "Mente at Norge graver sin egen etniske grav", "", "", "Tybring-Gjedde \"etniske grav\""],
+    [8, "Statsråd", "", "Følte seg ridd av norsk godhetstyranni", "", "https://www.aftenposten.no/norge/politikk/i/4ovo/her-er-sitatene-vi-ikke-glemmer-fra-2015", ""],
+    [8, "Justisminister", "", "Sammenlignet egen skrytefilm med Attenborough", "", "https://www.aftenposten.no/norge/politikk/i/4ovo/her-er-sitatene-vi-ikke-glemmer-fra-2015", ""],
+    [8, "Justisminister", "", "Facebook-post om terroristers rettigheter kostet henne jobben", "Hun gikk av i mars 2018.", "https://www.dagbladet.no/nyheter/store-og-hareide-har-fatt-drapstrusler/69631313", ""],
+    [8, "Partileder", "", "Lurte på hva FN har gjort for freden", "", "https://www.dagbladet.no/kultur/jeg-har-ikke-sagt-det-for-men-gjentar-det-gjerne/65210783", ""],
+    [8, "Stortingspolitiker", "", "Fengslet for falske reiseregninger", "Dommen ble stående i 2020. Han tilsto og har betalt tilbake pengene.", "https://www.newsinenglish.no/2020/05/29/jail-term-upheld-for-former-mp/", ""],
+    [8, "Fylkestopp", "", "Droppet ordførerdrømmen etter innlegg om «remigrasjon»", "Han beklaget ordbruken og trakk seg i 2026.", "https://inyheter.no/13/12/2026/mdg-kandidat-trekker-seg-etter-a-ha-omtalt-frp-velgere-som-idioter-og-fascister/", ""],
+    [8, "Folkehelseminister", "", "«[Folk skal få] røyke, drikke og spise så mye rødt kjøtt de bare vil»", "Sagt til NRK i 2019, få dager etter at hun ble statsråd.", "https://www.nrk.no/norge/folkehelseminister-listhaug-blaser-i-_moralpolitiet__-_-la-folk-royke_-drikke-og-spise-rodt-kjott-1.14539286", ""]
 ];
+const SITATER = SAKER.map(([a, r, c, t, e, u, k]) => ({ a, r, c, t, e, u, k }));
 /* [forkortelse, navn, farge, tekstfarge, logo]. Logo kan være et filnavn eller en data-URI. */
-const PARTI=[["R","Rødt","#791f1f","#fff",""],["SV","SV","#a8326a","#fff",""],["Ap","Ap","#d12f2f","#fff",""],["Sp","Sp","#2f6b1a","#fff",""],["MDG","MDG","#5a8a14","#fff",""],["V","Venstre","#0b6e63","#fff",""],["KrF","KrF","#ffd76a","#412402",""],["H","Høyre","#2374c4","#fff",""],["Frp","Frp","#0c3f78","#fff",""]];
-const TID=40000,KLAR=3000,MAKS=40;
-
+const PARTI = [["R", "Rødt", "#791f1f", "#fff", ""], ["SV", "SV", "#a8326a", "#fff", ""], ["Ap", "Ap", "#d12f2f", "#fff", ""], ["Sp", "Sp", "#2f6b1a", "#fff", ""], ["MDG", "MDG", "#5a8a14", "#fff", ""], ["V", "Venstre", "#0b6e63", "#fff", ""], ["KrF", "KrF", "#ffd76a", "#412402", ""], ["H", "Høyre", "#2374c4", "#fff", ""], ["Frp", "Frp", "#0c3f78", "#fff", ""]];
+const TID = 40000, KLAR = 3000, MAKS = 40, VALG = [5, 10, 15, 20, 0];
 /* ── HJELPERE ───────────────────────────────────────────────────────────── */
-const $=i=>document.getElementById(i),app=$("app");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const lager=(s,k,v)=>{try{if(v===undefined)return s().getItem(k);s().setItem(k,v);}catch(e){return null;}};
-const LS=()=>localStorage,SS=()=>sessionStorage;
-const pent=n=>Math.round(n).toLocaleString("nb-NO");
-const navnRens=s=>String(s??"").replace(/\s+/g," ").trim().slice(0,14);
-const tilfeldig=n=>Math.floor(Math.random()*n);
-const logo=p=>p[4]?`<img src="${esc(p[4])}" alt="">`:p[0];
-const farge=p=>`background:${p[4]?"#fff":p[2]};color:${p[3]}`;
-const og=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" og "+a[a.length-1];
+const $ = i => document.getElementById(i), app = $("app");
+const esc = s => String(s !== null && s !== void 0 ? s : "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const lager = (s, k, v) => { try {
+    if (v === undefined)
+        return s().getItem(k);
+    s().setItem(k, v);
+}
+catch (e) {
+    return null;
+} };
+const LS = () => localStorage, SS = () => sessionStorage;
+const pent = n => Math.round(n).toLocaleString("nb-NO");
+const navnRens = s => String(s !== null && s !== void 0 ? s : "").replace(/\s+/g, " ").trim().slice(0, 14);
+const tilfeldig = n => Math.floor(Math.random() * n);
+const logo = p => p[4] ? `<img src="${esc(p[4])}" alt="">` : p[0];
+const farge = p => `background:${p[4] ? "#fff" : p[2]};color:${p[3]}`;
+const FULLT = ["Rødt", "Sosialistisk Venstreparti", "Arbeiderpartiet", "Senterpartiet", "Miljøpartiet De Grønne", "Venstre", "Kristelig Folkeparti", "Høyre", "Fremskrittspartiet"];
+const NAVN = { "nrk.no": "NRK", "vg.no": "VG", "tv2.no": "TV 2", "dn.no": "DN", "e24.no": "E24", "bt.no": "Bergens Tidende", "fvn.no": "Fædrelandsvennen", "vl.no": "Vårt Land", "dt.no": "Drammens Tidende", "tu.no": "Teknisk Ukeblad" };
+const vertsnavn = u => { const h = u.replace(/^https:\/\/(www\.)?/, "").split("/")[0]; return NAVN[h] || h; };
+const kilde = q => q.u ? [q.u, "Kilde: " + vertsnavn(q.u)] : ["https://www.google.com/search?q=" + encodeURIComponent(q.k), "Søk etter saken"];
+const og = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " og " + a[a.length - 1];
 let brettT;
-function brett(t,ms=3500){const b=$("brett");b.textContent=t;b.hidden=!t;clearTimeout(brettT);if(t&&ms)brettT=setTimeout(()=>b.hidden=true,ms);}
-function skript(urls){return urls.reduce((p,u)=>p.catch(()=>new Promise((ok,nei)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=nei;document.head.append(s);})),Promise.reject());}
-const hentPeer=()=>window.Peer?Promise.resolve():skript(["https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js","https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"]);
-const hentQR=()=>window.qrcode?Promise.resolve():skript(["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js","https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"]);
-const ROM="polyfuckup-no-";
-let las=null;
-async function vaken(){try{las=await navigator.wakeLock?.request("screen");}catch(e){}}
-
+function brett(t, ms = 3500) { const b = $("brett"); b.textContent = t; b.hidden = !t; clearTimeout(brettT); if (t && ms)
+    brettT = setTimeout(() => b.hidden = true, ms); }
+function skript(urls) { return urls.reduce((p, u) => p.catch(() => new Promise((ok, nei) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = nei; document.head.append(s); })), Promise.reject()); }
+const hentPeer = () => window.Peer ? Promise.resolve() : skript(["https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"]);
+const hentQR = () => window.qrcode ? Promise.resolve() : skript(["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js", "https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"]);
+const ROM = "polyfuckup-no-";
+let las = null;
+async function vaken() { var _a; try {
+    las = await ((_a = navigator.wakeLock) === null || _a === void 0 ? void 0 : _a.request("screen"));
+}
+catch (e) { } }
 /* ── VERT: motoren som eier spillet ─────────────────────────────────────── */
-let G=null;
-const nySpiller=(id,navn,conn)=>({id,navn,conn,on:true,sett:Date.now(),poeng:0,for:0,plassFor:0,svar:null,igjen:0,fikk:0});
-function nyttSpill(solo,med,navn){
- G={solo,kode:null,peer:null,sp:new Map(),fase:"lobby",i:-1,rekke:[],t0:0,ur:null,puls:null};
- if(med)G.sp.set("vert",nySpiller("vert",navn,null));
+let G = null;
+/* Trekker N saker: jevnt mellom partiene, og helst saker denne enheten ikke har vist før. */
+const merke = q => { let h = 0; for (const c of q.a + q.r + q.c + q.t)
+    h = (h * 31 + c.charCodeAt(0)) | 0; return h.toString(36); };
+const stokk = a => { for (let k = a.length - 1; k > 0; k--) {
+    const j = tilfeldig(k + 1);
+    [a[k], a[j]] = [a[j], a[k]];
+} return a; };
+const lesSett = () => { try {
+    return new Set(JSON.parse(lager(LS, "pf-sett") || "[]"));
 }
-const plass=p=>1+[...G.sp.values()].filter(x=>x.poeng>p.poeng).length;
-function tilstand(id){
- const q=SITATER[G.rekke[G.i]],alle=[...G.sp.values()],meg=G.sp.get(id);
- const vis=G.fase==="lobby"?alle:[...alle].sort((a,b)=>b.poeng-a.poeng||a.navn.localeCompare(b.navn,"nb"));
- const s={fase:G.fase,solo:G.solo,kode:G.kode,n:G.i+1,N:SITATER.length,igjen:0,
-  svart:alle.filter(p=>p.svar!==null).length,antall:alle.filter(p=>p.on||p.svar!==null).length,
-  liste:vis.map(p=>({navn:p.navn,poeng:p.poeng,for:p.for,fikk:p.fikk,plass:plass(p),flytt:p.plassFor?p.plassFor-plass(p):0,on:p.on,meg:p.id===id,...(id==="vert"?{id:p.id}:{})})),
-  meg:meg?{navn:meg.navn,svar:meg.svar,fikk:meg.fikk,poeng:meg.poeng,plass:plass(meg)}:null};
- if(q&&G.fase!=="lobby"&&G.fase!=="klar")s.q={r:q.r,c:q.c,t:q.t};
- if(G.fase==="klar")s.igjen=Math.max(0,KLAR-(Date.now()-G.t0));
- if(G.fase==="svar")s.igjen=Math.max(0,TID-(Date.now()-G.t0));
- if(q&&G.fase==="fasit"){s.f={a:q.a,w:q.w,e:q.e,u:q.u,s:q.s,st:PARTI.map((_,k)=>alle.filter(p=>p.svar===k).length)};}
- return s;
+catch (e) {
+    return new Set();
+} };
+function trekk(N) {
+    const alle = SITATER.map((_, k) => k);
+    if (!N || N >= alle.length)
+        return stokk(alle);
+    const sett = lesSett(), bunker = PARTI.map((_, a) => { const b = stokk(alle.filter(k => SITATER[k].a === a)); return [...b.filter(k => !sett.has(merke(SITATER[k]))), ...b.filter(k => sett.has(merke(SITATER[k])))]; });
+    const ut = [];
+    let sist = -1;
+    while (ut.length < N) {
+        const m = bunker.map((b, a) => a).filter(a => bunker[a].length && (a !== sist || Math.random() < .35));
+        if (!m.length) {
+            sist = -1;
+            continue;
+        }
+        sist = m[tilfeldig(m.length)];
+        ut.push(bunker[sist].shift());
+    }
+    return ut;
 }
-const send=(c,m)=>{try{if(c&&c.open)c.send(m);}catch(e){}};
-function spre(){if(!G)return;G.sp.forEach(p=>{if(p.conn)send(p.conn,{t:"st",s:tilstand(p.id)});});motta(tilstand("vert"));}
-function startSpill(){
- G.rekke=SITATER.map((_,k)=>k);for(let k=G.rekke.length-1;k>0;k--){const j=tilfeldig(k+1);[G.rekke[k],G.rekke[j]]=[G.rekke[j],G.rekke[k]];}
- G.i=-1;G.sp.forEach(p=>{p.poeng=p.for=p.fikk=p.plassFor=0;p.svar=null;});neste();
+function husk(k) { const s = lesSett(); if (s.size >= SITATER.length - 1)
+    s.clear(); s.add(merke(SITATER[k])); lager(LS, "pf-sett", JSON.stringify([...s])); }
+const nySpiller = (id, navn, conn) => ({ id, navn, conn, on: true, sett: Date.now(), poeng: 0, for: 0, plassFor: 0, svar: null, igjen: 0, fikk: 0 });
+function nyttSpill(solo, med, navn) {
+    G = { solo, tv: !solo && !med, ant: 10, kode: null, peer: null, sp: new Map(), fase: "lobby", i: -1, rekke: [], t0: 0, ur: null, puls: null };
+    if (med)
+        G.sp.set("vert", nySpiller("vert", navn, null));
 }
-function neste(){
- G.i++;G.fase="klar";G.t0=Date.now();G.sp.forEach(p=>{p.svar=null;p.fikk=0;p.igjen=0;});
- clearTimeout(G.ur);G.ur=setTimeout(()=>{G.fase="svar";G.t0=Date.now();G.ur=setTimeout(fasit,TID+900);spre();},KLAR);spre();
+const leder = () => G.tv ? [...G.sp.values()].find(p => p.on) : null;
+const plass = p => 1 + [...G.sp.values()].filter(x => x.poeng > p.poeng).length;
+function tilstand(id) {
+    const q = SITATER[G.rekke[G.i]], alle = [...G.sp.values()], meg = G.sp.get(id);
+    const vis = G.fase === "lobby" ? alle : [...alle].sort((a, b) => b.poeng - a.poeng || a.navn.localeCompare(b.navn, "nb"));
+    const s = { fase: G.fase, solo: G.solo, kode: G.kode, n: G.i + 1, N: G.rekke.length, ant: G.ant, tv: G.tv, styr: id === "vert" || (!!meg && leder() === meg), sjef: G.tv ? (leder() || {}).navn || "" : "", igjen: 0,
+        svart: alle.filter(p => p.svar !== null).length, antall: alle.filter(p => p.on || p.svar !== null).length,
+        liste: vis.map(p => (Object.assign({ navn: p.navn, poeng: p.poeng, for: p.for, fikk: p.fikk, plass: plass(p), flytt: p.plassFor ? p.plassFor - plass(p) : 0, on: p.on, har: p.svar !== null, meg: p.id === id }, (id === "vert" ? { id: p.id } : {})))),
+        meg: meg ? { navn: meg.navn, svar: meg.svar, fikk: meg.fikk, poeng: meg.poeng, plass: plass(meg) } : null };
+    if (q && G.fase !== "lobby" && G.fase !== "klar")
+        s.q = { r: q.r, c: q.c, t: q.t };
+    if (G.fase === "klar")
+        s.igjen = Math.max(0, KLAR - (Date.now() - G.t0));
+    if (G.fase === "svar")
+        s.igjen = Math.max(0, TID - (Date.now() - G.t0));
+    if (q && G.fase === "fasit") {
+        const [u, s0] = kilde(q);
+        s.f = { a: q.a, e: q.e, u, s: s0, st: PARTI.map((_, k) => alle.filter(p => p.svar === k).length), blink: alle.filter(p => p.svar === q.a).map(p => p.navn) };
+    }
+    return s;
 }
-function svar(id,n,runde){
- const p=G?.sp.get(id);if(!p||G.fase!=="svar"||runde!==G.i+1||p.svar!==null||!Number.isInteger(n)||n<0||n>8)return;
- p.svar=n;p.igjen=Math.max(0,TID-(Date.now()-G.t0));sjekkAlle();spre();
+const send = (c, m) => { try {
+    if (c && c.open)
+        c.send(m);
 }
-function sjekkAlle(){
- if(G.fase!=="svar")return;const a=[...G.sp.values()].filter(p=>p.on||p.svar!==null);
- if(a.length&&a.every(p=>p.svar!==null)){clearTimeout(G.ur);G.ur=setTimeout(fasit,G.solo?0:600);}
+catch (e) { } };
+function spre() { if (!G)
+    return; G.sp.forEach(p => { if (p.conn)
+    send(p.conn, { t: "st", s: tilstand(p.id) }); }); motta(tilstand("vert")); }
+function startSpill() {
+    G.rekke = trekk(G.ant);
+    G.i = -1;
+    G.sp.forEach(p => { p.poeng = p.for = p.fikk = p.plassFor = 0; p.svar = null; });
+    neste();
 }
-function fasit(){
- if(!G||G.fase!=="svar")return;clearTimeout(G.ur);const a=SITATER[G.rekke[G.i]].a;
- G.sp.forEach(p=>p.plassFor=G.i?plass(p):0);
- G.sp.forEach(p=>{p.for=p.poeng;const d=p.svar===null?9:Math.abs(p.svar-a);
-  p.fikk=Math.max(0,700-175*d)+(d<=1?Math.round(300*p.igjen/TID/(d+1)):0);p.poeng+=p.fikk;});
- G.fase="fasit";spre();
+function neste() {
+    G.i++;
+    husk(G.rekke[G.i]);
+    G.fase = "klar";
+    G.t0 = Date.now();
+    G.sp.forEach(p => { p.svar = null; p.fikk = 0; p.igjen = 0; });
+    clearTimeout(G.ur);
+    G.ur = setTimeout(() => { G.fase = "svar"; G.t0 = Date.now(); G.ur = setTimeout(fasit, TID + 900); spre(); }, KLAR);
+    spre();
 }
-function videre(){
- if(G.fase==="fasit"){if(G.i===SITATER.length-1)G.fase="slutt";else if(G.solo)return neste();else G.fase="tavle";return spre();}
- if(G.fase==="tavle")return neste();
- if(G.fase==="slutt"){if(G.solo)return startSpill();G.fase="lobby";G.i=-1;G.sp.forEach(p=>{if(!p.on)G.sp.delete(p.id);else{p.poeng=0;p.svar=null;}});spre();}
+function svar(id, n, runde) {
+    const p = G === null || G === void 0 ? void 0 : G.sp.get(id);
+    if (!p || G.fase !== "svar" || runde !== G.i + 1 || p.svar !== null || !Number.isInteger(n) || n < 0 || n > 8)
+        return;
+    p.svar = n;
+    p.igjen = Math.max(0, TID - (Date.now() - G.t0));
+    sjekkAlle();
+    spre();
 }
-function fjern(id){const p=G.sp.get(id);if(!p||!p.conn)return;send(p.conn,{t:"ut"});const c=p.conn;setTimeout(()=>{try{c.close();}catch(e){}},300);G.sp.delete(id);sjekkAlle();spre();}
-function kobling(c){
- let id=null;
- c.on("data",m=>{
-  if(!G||!m||typeof m!=="object")return;
-  if(m.t==="hei"&&!id){
-   const pid="s"+String(m.id??"").slice(0,40);let navn=navnRens(m.navn)||"Spiller";
-   const f=G.sp.get(pid);
-   if(f){const g=f.conn;f.conn=c;f.on=true;f.sett=Date.now();if(g&&g!==c)try{g.close();}catch(e){}}
-   else{
-    if(G.sp.size>=MAKS){send(c,{t:"fullt"});return;}
-    const tatt=new Set([...G.sp.values()].map(p=>p.navn.toLowerCase()));let k=2,b=navn;while(tatt.has(navn.toLowerCase()))navn=b.slice(0,12)+" "+k++;
-    G.sp.set(pid,nySpiller(pid,navn,c));
-   }
-   id=pid;spre();return;
-  }
-  const p=id&&G.sp.get(id);if(!p||p.conn!==c)return;
-  p.sett=Date.now();if(!p.on){p.on=true;spre();}
-  if(m.t==="svar")svar(id,m.n,m.r);
- });
- const bort=()=>{const p=G&&id&&G.sp.get(id);if(p&&p.conn===c&&p.on){p.on=false;if(G.fase==="lobby")G.sp.delete(id);sjekkAlle();spre();}};
- c.on("close",bort);c.on("error",bort);
+function sjekkAlle() {
+    if (G.fase !== "svar")
+        return;
+    const a = [...G.sp.values()].filter(p => p.on || p.svar !== null);
+    if (a.length && a.every(p => p.svar !== null)) {
+        clearTimeout(G.ur);
+        G.ur = setTimeout(fasit, G.solo ? 0 : 600);
+    }
 }
-async function apneRom(forsok=0){
- const g=G;
- try{await hentPeer();}catch(e){return avslutt("Fikk ikke lastet flerspiller. Sjekk nettet og prøv igjen.");}
- if(G!==g)return;
- const kode=G.kode||String(10000+tilfeldig(90000)),peer=new Peer(ROM+kode);G.peer=peer;
- peer.on("open",()=>{if(G!==g)return peer.destroy();const ny=!G.kode;G.kode=kode;if(ny)spre();});
- peer.on("connection",kobling);
- peer.on("disconnected",()=>{setTimeout(()=>{if(G===g&&G.peer===peer&&!peer.destroyed)try{peer.reconnect();}catch(e){}},1500);});
- peer.on("error",e=>{
-  if(G!==g||G.peer!==peer)return;
-  if(e.type==="unavailable-id"&&!G.kode&&forsok<5)return apneRom(forsok+1);
-  if(!G.kode)return avslutt("Fikk ikke åpnet et rom. Sjekk nettet og prøv igjen.");
-  if(peer.destroyed)setTimeout(()=>{if(G===g)apneRom();},2500);
- });
- clearInterval(G.puls);G.puls=setInterval(()=>{if(G!==g)return;G.sp.forEach(p=>{if(!p.conn)return;send(p.conn,{t:"puls"});if(p.on&&Date.now()-p.sett>12000){p.on=false;sjekkAlle();spre();}});},3000);
+function fasit() {
+    if (!G || G.fase !== "svar")
+        return;
+    clearTimeout(G.ur);
+    const a = SITATER[G.rekke[G.i]].a;
+    G.sp.forEach(p => p.plassFor = G.i ? plass(p) : 0);
+    G.sp.forEach(p => {
+        p.for = p.poeng;
+        const d = p.svar === null ? 9 : Math.abs(p.svar - a);
+        p.fikk = Math.max(0, 700 - 175 * d) + (d <= 1 ? Math.round(300 * p.igjen / TID / (d + 1)) : 0);
+        p.poeng += p.fikk;
+    });
+    G.fase = "fasit";
+    spre();
 }
-
+function videre() {
+    if (G.fase === "fasit") {
+        if (G.i >= G.rekke.length - 1)
+            G.fase = "slutt";
+        else if (G.solo)
+            return neste();
+        else
+            G.fase = "tavle";
+        return spre();
+    }
+    if (G.fase === "tavle")
+        return neste();
+    if (G.fase === "slutt") {
+        if (G.solo)
+            return startSpill();
+        G.fase = "lobby";
+        G.i = -1;
+        G.rekke = [];
+        G.sp.forEach(p => { if (!p.on)
+            G.sp.delete(p.id);
+        else {
+            p.poeng = 0;
+            p.svar = null;
+        } });
+        spre();
+    }
+}
+/* Alt verten kan gjøre. På TV kommer dette fra telefonen som styrer. f = skjermen knappen sto på. */
+function styr(k, n, f) {
+    if (!G || (f !== undefined && f !== G.fase + (G.i + 1)))
+        return;
+    if (k === "antall") {
+        if (G.fase === "lobby" && VALG.includes(n)) {
+            G.ant = n;
+            spre();
+        }
+    }
+    else if (k === "start") {
+        if (G.fase === "lobby" && G.sp.size)
+            startSpill();
+    }
+    else if (k === "fasit")
+        fasit();
+    else if (k === "videre")
+        videre();
+}
+const be = (k, n) => { const f = V.fase + V.n; if (G)
+    styr(k, n, f);
+else
+    send(K && K.conn, { t: "styr", k, n, f }); };
+function fjern(id) { const p = G.sp.get(id); if (!p || !p.conn)
+    return; send(p.conn, { t: "ut" }); const c = p.conn; setTimeout(() => { try {
+    c.close();
+}
+catch (e) { } }, 300); G.sp.delete(id); sjekkAlle(); spre(); }
+function kobling(c) {
+    let id = null;
+    c.on("data", m => {
+        var _a;
+        if (!G || !m || typeof m !== "object")
+            return;
+        if (m.t === "hei" && !id) {
+            const pid = "s" + String((_a = m.id) !== null && _a !== void 0 ? _a : "").slice(0, 40);
+            let navn = navnRens(m.navn) || "Spiller";
+            const f = G.sp.get(pid);
+            if (f) {
+                const g = f.conn;
+                f.conn = c;
+                f.on = true;
+                f.sett = Date.now();
+                if (g && g !== c)
+                    try {
+                        g.close();
+                    }
+                    catch (e) { }
+            }
+            else {
+                if (G.sp.size >= MAKS) {
+                    send(c, { t: "fullt" });
+                    return;
+                }
+                const tatt = new Set([...G.sp.values()].map(p => p.navn.toLowerCase()));
+                let k = 2, b = navn;
+                while (tatt.has(navn.toLowerCase()))
+                    navn = b.slice(0, 12) + " " + k++;
+                G.sp.set(pid, nySpiller(pid, navn, c));
+            }
+            id = pid;
+            spre();
+            return;
+        }
+        const p = id && G.sp.get(id);
+        if (!p || p.conn !== c)
+            return;
+        p.sett = Date.now();
+        if (!p.on) {
+            p.on = true;
+            spre();
+        }
+        if (m.t === "svar")
+            svar(id, m.n, m.r);
+        else if (m.t === "styr" && leder() === p)
+            styr(m.k, m.n, m.f);
+    });
+    const bort = () => { const p = G && id && G.sp.get(id); if (p && p.conn === c && p.on) {
+        p.on = false;
+        if (G.fase === "lobby") {
+            const g = G;
+            setTimeout(() => { const q = G === g && g.sp.get(id); if (q && !q.on && g.fase === "lobby") {
+                g.sp.delete(id);
+                spre();
+            } }, 8000);
+        }
+        sjekkAlle();
+        spre();
+    } };
+    c.on("close", bort);
+    c.on("error", bort);
+}
+async function apneRom(forsok = 0) {
+    const g = G;
+    try {
+        await hentPeer();
+    }
+    catch (e) {
+        return avslutt("Fikk ikke lastet flerspiller. Sjekk nettet og prøv igjen.");
+    }
+    if (G !== g)
+        return;
+    const kode = G.kode || String(10000 + tilfeldig(90000)), peer = new Peer(ROM + kode);
+    G.peer = peer;
+    peer.on("open", () => { if (G !== g)
+        return peer.destroy(); const ny = !G.kode; G.kode = kode; if (ny)
+        spre(); });
+    peer.on("connection", kobling);
+    peer.on("disconnected", () => { setTimeout(() => { if (G === g && G.peer === peer && !peer.destroyed)
+        try {
+            peer.reconnect();
+        }
+        catch (e) { } }, 1500); });
+    peer.on("error", e => {
+        if (G !== g || G.peer !== peer)
+            return;
+        if (e.type === "unavailable-id" && !G.kode && forsok < 5)
+            return apneRom(forsok + 1);
+        if (!G.kode)
+            return avslutt("Fikk ikke åpnet et rom. Sjekk nettet og prøv igjen.");
+        if (peer.destroyed)
+            setTimeout(() => { if (G === g)
+                apneRom(); }, 2500);
+    });
+    clearInterval(G.puls);
+    G.puls = setInterval(() => { if (G !== g)
+        return; G.sp.forEach(p => { if (!p.conn)
+        return; send(p.conn, { t: "puls" }); if (p.on && Date.now() - p.sett > 12000) {
+        p.on = false;
+        sjekkAlle();
+        spre();
+    } }); }, 3000);
+}
 /* ── SPILLER: kobler seg til verten ─────────────────────────────────────── */
-let K=null;
-function pid(){let i=lager(SS,"pf-id");if(!i){i=Array.from({length:20},()=>tilfeldig(36).toString(36)).join("");lager(SS,"pf-id",i);}return i;}
-function bliMed(kode,navn){K={kode,navn,id:pid(),peer:null,conn:null,sist:Date.now(),inne:false,forsok:0,ur:null,vakt:null};koble();K.vakt=setInterval(()=>{if(K&&K.inne&&Date.now()-K.sist>9000)mistet();},2000);}
-async function koble(){
- const k=K;try{await hentPeer();}catch(e){return ut("Fikk ikke lastet flerspiller. Sjekk nettet og prøv igjen.");}
- if(K!==k)return;
- try{k.peer?.destroy();}catch(e){}
- const peer=k.peer=new Peer(),igjen=()=>{if(K===k&&k.peer===peer)mistet();};
- clearTimeout(k.ur);k.ur=setTimeout(igjen,10000);
- peer.on("open",()=>{
-  if(K!==k||k.peer!==peer)return;
-  const c=k.conn=peer.connect(ROM+k.kode,{reliable:true,serialization:"json"});
-  c.on("open",()=>{k.sist=Date.now();send(c,{t:"hei",id:k.id,navn:k.navn});});
-  c.on("data",m=>{
-   if(K!==k||k.conn!==c||!m)return;k.sist=Date.now();
-   if(m.t==="puls")send(c,{t:"puls"});
-   else if(m.t==="st"){clearTimeout(k.ur);if(k.forsok&&k.inne)brett("Tilkoblet igjen");k.inne=true;k.forsok=0;motta(m.s);}
-   else if(m.t==="ut")ut("Du ble tatt ut av spillet.");
-   else if(m.t==="fullt")ut("Rommet er fullt.");
-   else if(m.t==="slutt")ut("Verten avsluttet spillet.");
-  });
-  c.on("close",igjen);c.on("error",igjen);
- });
- peer.on("error",e=>{if(K!==k||k.peer!==peer)return;if(e.type==="peer-unavailable"&&!k.inne)return ut("Fant ikke noe spill med koden "+k.kode+".","blimed");igjen();});
+let K = null;
+function pid() { let i = lager(SS, "pf-id"); if (!i) {
+    i = Array.from({ length: 20 }, () => tilfeldig(36).toString(36)).join("");
+    lager(SS, "pf-id", i);
+} return i; }
+function bliMed(kode, navn) { K = { kode, navn, id: pid(), peer: null, conn: null, sist: Date.now(), inne: false, forsok: 0, ur: null, vakt: null }; koble(); K.vakt = setInterval(() => { if (K && K.inne && Date.now() - K.sist > 9000)
+    mistet(); }, 2000); }
+async function koble() {
+    var _a;
+    const k = K;
+    try {
+        await hentPeer();
+    }
+    catch (e) {
+        return ut("Fikk ikke lastet flerspiller. Sjekk nettet og prøv igjen.");
+    }
+    if (K !== k)
+        return;
+    try {
+        (_a = k.peer) === null || _a === void 0 ? void 0 : _a.destroy();
+    }
+    catch (e) { }
+    const peer = k.peer = new Peer(), igjen = () => { if (K === k && k.peer === peer)
+        mistet(); };
+    clearTimeout(k.ur);
+    k.ur = setTimeout(igjen, 10000);
+    peer.on("open", () => {
+        if (K !== k || k.peer !== peer)
+            return;
+        const c = k.conn = peer.connect(ROM + k.kode, { reliable: true, serialization: "json" });
+        c.on("open", () => { k.sist = Date.now(); send(c, { t: "hei", id: k.id, navn: k.navn }); });
+        c.on("data", m => {
+            if (K !== k || k.conn !== c || !m)
+                return;
+            k.sist = Date.now();
+            if (m.t === "puls")
+                send(c, { t: "puls" });
+            else if (m.t === "st") {
+                clearTimeout(k.ur);
+                if (k.forsok && k.inne)
+                    brett("Tilkoblet igjen");
+                k.inne = true;
+                k.forsok = 0;
+                motta(m.s);
+            }
+            else if (m.t === "ut")
+                ut("Du ble tatt ut av spillet.");
+            else if (m.t === "fullt")
+                ut("Rommet er fullt.");
+            else if (m.t === "slutt")
+                ut("Spillet ble avsluttet.");
+        });
+        c.on("close", igjen);
+        c.on("error", igjen);
+    });
+    peer.on("error", e => { if (K !== k || k.peer !== peer)
+        return; if (e.type === "peer-unavailable" && !k.inne)
+        return ut("Fant ikke noe spill med koden " + k.kode + ".", "blimed"); igjen(); });
 }
-function mistet(){
- const k=K;if(!k)return;clearTimeout(k.ur);k.forsok++;const p=k.peer;k.peer=k.conn=null;try{p?.destroy();}catch(e){}
- if(!k.inne&&k.forsok>2)return ut("Fikk ikke kontakt med spillet. Prøv samme wifi som verten, eller mobildata.","blimed");
- if(k.forsok>25)return ut("Mistet kontakten med verten.");
- if(k.inne)brett("Mistet kontakten, kobler til igjen …",0);
- k.ur=setTimeout(()=>{if(K===k)koble();},Math.min(4000,600*k.forsok));
+function mistet() {
+    const k = K;
+    if (!k)
+        return;
+    clearTimeout(k.ur);
+    k.forsok++;
+    const p = k.peer;
+    k.peer = k.conn = null;
+    try {
+        p === null || p === void 0 ? void 0 : p.destroy();
+    }
+    catch (e) { }
+    if (!k.inne && k.forsok > 2)
+        return ut("Fikk ikke kontakt med spillet. Prøv samme wifi som skjermen spillet kjører på, eller mobildata.", "blimed");
+    if (k.forsok > 25)
+        return ut("Mistet kontakten med spillet.");
+    if (k.inne)
+        brett("Mistet kontakten, kobler til igjen …", 0);
+    k.ur = setTimeout(() => { if (K === k)
+        koble(); }, Math.min(4000, 600 * k.forsok));
 }
-function ut(melding,skjerm){const k=K;K=null;if(k){clearTimeout(k.ur);clearInterval(k.vakt);try{k.peer?.destroy();}catch(e){}}V=null;nokkel="";brett("");hjem(melding,skjerm);}
-function avslutt(melding){
- const g=G;G=null;if(g){clearTimeout(g.ur);clearInterval(g.puls);g.sp.forEach(p=>send(p.conn,{t:"slutt"}));setTimeout(()=>{try{g.peer?.destroy();}catch(e){}},400);}
- V=null;nokkel="";hjem(melding);
+function ut(melding, skjerm) { var _a; const k = K; K = null; if (k) {
+    clearTimeout(k.ur);
+    clearInterval(k.vakt);
+    try {
+        (_a = k.peer) === null || _a === void 0 ? void 0 : _a.destroy();
+    }
+    catch (e) { }
+} V = null; nokkel = ""; brett(""); hjem(melding, skjerm); }
+function avslutt(melding) {
+    const g = G;
+    G = null;
+    if (g) {
+        clearTimeout(g.ur);
+        clearInterval(g.puls);
+        g.sp.forEach(p => send(p.conn, { t: "slutt" }));
+        setTimeout(() => { var _a; try {
+            (_a = g.peer) === null || _a === void 0 ? void 0 : _a.destroy();
+        }
+        catch (e) { } }, 400);
+    }
+    V = null;
+    nokkel = "";
+    hjem(melding);
 }
-addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(G&&!G.solo||K)vaken();
- if(G?.peer?.disconnected&&!G.peer.destroyed)try{G.peer.reconnect();}catch(e){}
- if(K?.inne&&Date.now()-K.sist>6000)mistet();});
-addEventListener("beforeunload",e=>{if(G&&!G.solo&&G.sp.size>1)e.preventDefault();});
-
+addEventListener("visibilitychange", () => {
+    var _a;
+    if (document.visibilityState !== "visible")
+        return;
+    if (G && !G.solo || K)
+        vaken();
+    if (((_a = G === null || G === void 0 ? void 0 : G.peer) === null || _a === void 0 ? void 0 : _a.disconnected) && !G.peer.destroyed)
+        try {
+            G.peer.reconnect();
+        }
+        catch (e) { }
+    if ((K === null || K === void 0 ? void 0 : K.inne) && Date.now() - K.sist > 6000)
+        mistet();
+});
+addEventListener("beforeunload", e => { if (G && !G.solo && G.sp.size > 1)
+    e.preventDefault(); });
 /* ── SKJERMER ───────────────────────────────────────────────────────────── */
-let V=null,nokkel="",valg=null,sendt=false,slutt=0;
-const HERO=`<svg class="hero" viewBox="0 0 340 210" role="img" aria-label="En talerstol med mikrofoner og et bananskall på gulvet"><ellipse cx="180" cy="194" rx="150" ry="13" fill="#e8ae00"/><g stroke="#2a1616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M176 74q0-22-13-34M220 74q0-22 13-34" fill="none"/><path d="M150 94h96v90h-96z" fill="#8c1236"/><path d="M134 180h128v14H134z" fill="#5a0a22"/><path d="M122 96l12-24h128l12 24z" fill="#5a0a22"/><g fill="#2a1616"><rect x="148" y="14" width="19" height="31" rx="9.5" transform="rotate(-24 157 30)"/><rect x="229" y="14" width="19" height="31" rx="9.5" transform="rotate(24 239 30)"/></g></g><text x="198" y="158" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="56" fill="#ffce2e">«»</text><g stroke="#2a1616" stroke-width="5" stroke-linejoin="round"><path d="M282 6h42q12 0 12 12v24q0 12-12 12h-24l-18 15 3-16q-13-1-13-12V18q0-12 10-12z" fill="#fff"/></g><text x="305" y="40" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="27" fill="#2a1616">Oi!</text><g transform="translate(72 176) rotate(-6)" stroke="#2a1616" stroke-width="5" stroke-linejoin="round"><path d="M-7-44C-24-36-34-14-64 2C-38 14-14 2-2-16Z" fill="#fff0a8"/><path d="M7-44C24-36 34-14 64 2C38 14 14 2 2-16Z" fill="#fff0a8"/><path d="M-10-46C-18-18-12 6 2 20C15 6 18-18 10-46Z" fill="#ffe14d"/><path d="M-6-62h12l4 18h-20z" fill="#7a5a1c"/></g></svg>`;
-function tegn(html,stor){document.body.classList.toggle("stor",!!stor);document.querySelectorAll(".konf").forEach(e=>e.remove());app.innerHTML=html;scrollTo(0,0);}
-const kodeFraLenke=()=>(location.hash.match(/^#(\d{5})$/)||[])[1]||"";
-function hjem(melding,skjerm){
- try{las?.release();}catch(e){}las=null;
- if(skjerm==="blimed"||(!melding&&kodeFraLenke()&&!hjem.sett)){hjem.sett=true;return skjemaBliMed(melding);}
- tegn(`${HERO}<h1 class="navn">Polyfuckup</h1><p class="midt" style="font-size:18px;font-weight:700">Hvem i norsk politikk sa det?</p>
+let V = null, nokkel = "", styrte = null, valg = null, sendt = false, slutt = 0;
+const HERO = `<svg class="hero" viewBox="0 0 340 210" role="img" aria-label="En talerstol med mikrofoner og et bananskall på gulvet"><ellipse cx="180" cy="194" rx="150" ry="13" fill="#e8ae00"/><g stroke="#2a1616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M176 74q0-22-13-34M220 74q0-22 13-34" fill="none"/><path d="M150 94h96v90h-96z" fill="#8c1236"/><path d="M134 180h128v14H134z" fill="#5a0a22"/><path d="M122 96l12-24h128l12 24z" fill="#5a0a22"/><g fill="#2a1616"><rect x="148" y="14" width="19" height="31" rx="9.5" transform="rotate(-24 157 30)"/><rect x="229" y="14" width="19" height="31" rx="9.5" transform="rotate(24 239 30)"/></g></g><text x="198" y="158" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="56" fill="#ffce2e">«»</text><g stroke="#2a1616" stroke-width="5" stroke-linejoin="round"><path d="M282 6h42q12 0 12 12v24q0 12-12 12h-24l-18 15 3-16q-13-1-13-12V18q0-12 10-12z" fill="#fff"/></g><text x="305" y="40" text-anchor="middle" font-family="Lilita One,Arial Rounded MT Bold,sans-serif" font-size="27" fill="#2a1616">Oi!</text><g transform="translate(72 176) rotate(-6)" stroke="#2a1616" stroke-width="5" stroke-linejoin="round"><path d="M-7-44C-24-36-34-14-64 2C-38 14-14 2-2-16Z" fill="#fff0a8"/><path d="M7-44C24-36 34-14 64 2C38 14 14 2 2-16Z" fill="#fff0a8"/><path d="M-10-46C-18-18-12 6 2 20C15 6 18-18 10-46Z" fill="#ffe14d"/><path d="M-6-62h12l4 18h-20z" fill="#7a5a1c"/></g></svg>`;
+function tegn(html, stor) { document.body.classList.toggle("stor", !!stor); document.querySelectorAll(".konf").forEach(e => e.remove()); app.innerHTML = html; scrollTo(0, 0); }
+const kodeFraLenke = () => (location.hash.match(/^#(\d{5})$/) || [])[1] || "";
+function hjem(melding, skjerm) {
+    try {
+        las === null || las === void 0 ? void 0 : las.release();
+    }
+    catch (e) { }
+    las = null;
+    if (!melding && location.hash === "#tv" && !hjem.sett) {
+        hjem.sett = true;
+        return startTV();
+    }
+    if (skjerm === "blimed" || (!melding && kodeFraLenke() && !hjem.sett)) {
+        hjem.sett = true;
+        return skjemaBliMed(melding);
+    }
+    tegn(`${HERO}<h1 class="navn">Polyfuckup</h1><p class="midt" style="font-size:18px;font-weight:700">Hvilket parti sto bak?</p>
  <p class="feil midt" role="alert">${esc(melding)}</p><div class="grow"></div>
- <button class="btn" id="h1">Start et spill</button><button class="btn lys" id="h2">Bli med i et spill</button><button class="lenke" id="h3">Øv alene</button>`);
- $("h1").onclick=skjemaVert;$("h2").onclick=()=>skjemaBliMed();$("h3").onclick=()=>{nyttSpill(true,true,"Du");startSpill();};
+ <button class="btn" id="h1">Start et spill</button><button class="btn lys" id="h2">Bli med i et spill</button><button class="btn lys" id="h4">Vis på TV</button><button class="lenke" id="h3">Øv alene</button>`);
+    $("h4").onclick = startTV;
+    $("h1").onclick = skjemaVert;
+    $("h2").onclick = () => skjemaBliMed();
+    $("h3").onclick = () => { nyttSpill(true, true, "Du"); startSpill(); };
 }
-const tilbake=`<div class="topp"><button id="tb" style="text-align:left">← Tilbake</button></div>`;
-const navnFelt=()=>`<div><label for="navn">Navnet ditt</label><input class="felt" id="navn" maxlength="14" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" value="${esc(lager(LS,"pf-navn"))}" aria-describedby="nf"><p class="feil" id="nf" aria-live="polite"></p></div>`;
-function skjemaVert(){
- tegn(`${tilbake}<h1 style="font-size:40px">Start et spill</h1><form class="skjema" id="f" novalidate>
- <label class="valg"><input type="checkbox" id="med" checked>Jeg spiller også på denne skjermen</label><div id="nb">${navnFelt()}</div>
- <p class="liten">Skal spillet vises på TV eller PC? Fjern krysset, så viser skjermen bare spørsmål og topplister.</p>
- <button class="btn">Lag rom</button></form>`);
- $("tb").onclick=()=>hjem();$("med").onchange=e=>$("nb").hidden=!e.target.checked;$("navn").oninput=()=>$("nf").textContent="";
- $("f").onsubmit=e=>{e.preventDefault();const med=$("med").checked,n=navnRens($("navn").value);
-  if(med&&!n){$("nf").textContent="Skriv et navn først.";$("navn").focus();return;}
-  if(med)lager(LS,"pf-navn",n);nyttSpill(false,med,n);vaken();
-  tegn(`<div class="klar"><h1 style="font-size:38px">Lager rom …</h1><button class="lenke" id="ab">Avbryt</button></div>`);$("ab").onclick=()=>avslutt("");apneRom();};
+const tilbake = `<div class="topp"><button id="tb" style="text-align:left">← Tilbake</button></div>`;
+const navnFelt = () => `<div><label for="navn">Navnet ditt</label><input class="felt" id="navn" maxlength="14" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" value="${esc(lager(LS, "pf-navn"))}" aria-describedby="nf"><p class="feil" id="nf" aria-live="polite"></p></div>`;
+const lagerRom = () => { tegn(`<div class="klar"><h1 style="font-size:38px">Lager rom …</h1><button class="lenke" id="ab">Avbryt</button></div>`); $("ab").onclick = () => avslutt(""); apneRom(); };
+function startTV() { nyttSpill(false, false, ""); vaken(); lagerRom(); }
+function skjemaVert() {
+    tegn(`${tilbake}<h1 style="font-size:40px">Start et spill</h1><form class="skjema" id="f" novalidate>${navnFelt()}
+ <p class="liten">Du spiller og styrer fra denne telefonen. Har dere TV eller PC? Åpne siden der og velg «Vis på TV».</p><button class="btn">Lag rom</button></form>`);
+    $("tb").onclick = () => hjem("");
+    $("navn").oninput = () => $("nf").textContent = "";
+    $("f").onsubmit = e => {
+        e.preventDefault();
+        const n = navnRens($("navn").value);
+        if (!n) {
+            $("nf").textContent = "Skriv et navn først.";
+            $("navn").focus();
+            return;
+        }
+        lager(LS, "pf-navn", n);
+        nyttSpill(false, true, n);
+        vaken();
+        lagerRom();
+    };
 }
-function skjemaBliMed(melding){
- const k0=kodeFraLenke();
- tegn(`${tilbake}<h1 style="font-size:40px">Bli med</h1><form class="skjema" id="f" novalidate>
- <div><label for="kode">Kode fra verten</label><input class="felt kodefelt" id="kode" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="${k0}" aria-describedby="kf"><p class="feil" id="kf" role="alert">${esc(melding)}</p></div>
+function skjemaBliMed(melding) {
+    const k0 = kodeFraLenke();
+    tegn(`${tilbake}<h1 style="font-size:40px">Bli med</h1><form class="skjema" id="f" novalidate>
+ <div><label for="kode">Kode til spillet</label><input class="felt kodefelt" id="kode" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" value="${k0}" aria-describedby="kf"><p class="feil" id="kf" role="alert">${esc(melding)}</p></div>
  ${navnFelt()}<button class="btn">Bli med</button></form>`);
- $("tb").onclick=()=>hjem("");$("kode").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"");$("kf").textContent="";};$("navn").oninput=()=>$("nf").textContent="";
- (k0?$("navn"):$("kode")).focus({preventScroll:true});
- $("f").onsubmit=e=>{e.preventDefault();const k=$("kode").value,n=navnRens($("navn").value);let ok=true;
-  if(k.length!==5){$("kf").textContent="Koden har fem sifre.";ok=false;}if(!n){$("nf").textContent="Skriv et navn først.";ok=false;}if(!ok)return;
-  lager(LS,"pf-navn",n);vaken();tegn(`<div class="klar"><h1 style="font-size:38px">Kobler til …</h1><p>Kode ${k}</p><button class="lenke" id="ab">Avbryt</button></div>`);$("ab").onclick=()=>ut("");bliMed(k,n);};
+    $("tb").onclick = () => hjem("");
+    $("kode").oninput = e => { e.target.value = e.target.value.replace(/\D/g, ""); $("kf").textContent = ""; };
+    $("navn").oninput = () => $("nf").textContent = "";
+    (k0 ? $("navn") : $("kode")).focus({ preventScroll: true });
+    $("f").onsubmit = e => {
+        e.preventDefault();
+        const k = $("kode").value, n = navnRens($("navn").value);
+        let ok = true;
+        if (k.length !== 5) {
+            $("kf").textContent = "Koden har fem sifre.";
+            ok = false;
+        }
+        if (!n) {
+            $("nf").textContent = "Skriv et navn først.";
+            ok = false;
+        }
+        if (!ok)
+            return;
+        lager(LS, "pf-navn", n);
+        vaken();
+        tegn(`<div class="klar"><h1 style="font-size:38px">Kobler til …</h1><p>Kode ${k}</p><button class="lenke" id="ab">Avbryt</button></div>`);
+        $("ab").onclick = () => ut("");
+        bliMed(k, n);
+    };
 }
-
-function motta(s){
- if(!s||(!G&&!K))return;if(G&&!G.solo&&!G.kode)return;
- V=s;slutt=performance.now()+s.igjen;const n=s.fase+s.n;
- if(n===nokkel)return oppdater();
- nokkel=n;if(s.fase==="svar"){valg=s.meg?.svar??null;sendt=valg!==null;}
- ({lobby,klar,svar:sporsmal,fasit:visFasit,tavle,slutt:pall})[s.fase]?.();
+function motta(s) {
+    var _a, _b, _c, _d;
+    if (!s || (!G && !K))
+        return;
+    if (G && !G.solo && !G.kode)
+        return;
+    V = s;
+    slutt = performance.now() + s.igjen;
+    const n = s.fase + s.n;
+    if (n === nokkel && s.styr === styrte)
+        return oppdater();
+    const samme = n === nokkel;
+    nokkel = n;
+    styrte = s.styr;
+    if (s.fase === "svar") {
+        if (!samme) {
+            valg = (_b = (_a = s.meg) === null || _a === void 0 ? void 0 : _a.svar) !== null && _b !== void 0 ? _b : null;
+            sendt = valg !== null;
+        }
+    }
+    (_d = (_c = ({ lobby, klar, svar: sporsmal, fasit: visFasit, tavle, slutt: pall }))[s.fase]) === null || _d === void 0 ? void 0 : _d.call(_c);
 }
-const vert=()=>!!G;
-const stor=()=>vert()&&!V.solo&&!V.meg;
-const topplinje=t=>`<div class="topp"><span>${t}</span><span id="mp">${V.meg&&V.fase!=="lobby"?pent(V.meg.poeng)+" poeng":""}</span><button id="av" aria-label="Avslutt spillet">✕</button></div>`;
-function koblAv(){let b=$("av"),t;if(b)b.onclick=()=>{if(b.dataset.k)return G?avslutt(""):ut("");b.dataset.k=1;b.textContent="Avslutte?";clearTimeout(t);t=setTimeout(()=>{b.textContent="✕";delete b.dataset.k;},3000);};}
-const bunn=(tekst)=>vert()?`<button class="btn bunn" id="vd">${tekst}</button>`:`<p class="midt" style="font-weight:700">Venter på verten …</p>`;
-const koblBunn=()=>{if($("vd"))$("vd").onclick=()=>{$("vd").onclick=null;videre();};};
-const si=t=>$("live").textContent=t;
-
-function lobby(){
- const fil=!/^https?:/.test(location.protocol),lenke=location.origin+location.pathname+"#"+V.kode;
- tegn(`${topplinje("Venterom")}<div class="lobby">${vert()?`<div class="kort midt"><p style="font-weight:700">${fil?"Legg filen på en nettside, så kan andre bli med med koden":"Skann, eller åpne "+esc(location.host+location.pathname)+" og skriv"}</p><p class="kode">${esc(V.kode)}</p><div id="qr"></div>${fil?"":`<button class="lenke" id="kop">Kopier lenke</button>`}</div>`:`<div class="kort midt"><h1 style="font-size:40px">Du er med!</h1><p style="margin-top:8px">Spillet starter når verten trykker på start.</p></div>`}
- <div class="midt"><h2 id="ant" style="font-size:28px"></h2><ul class="brikker" id="br"></ul>${vert()?`<p class="liten" style="margin-top:10px">Trykk på et navn for å ta spilleren ut.</p>`:""}</div></div><div class="grow"></div>
- ${vert()?`<p class="feil midt" id="lf" aria-live="polite"></p><button class="btn bunn" id="go">Start</button>`:""}`,vert());
- koblAv();
- if(vert()){
-  $("go").onclick=()=>{if(!G.sp.size){$("lf").textContent="Vent til minst én spiller er med.";return;}startSpill();};
-  if(!fil){$("kop").onclick=async()=>{try{await navigator.clipboard.writeText(lenke);brett("Lenken er kopiert");}catch(e){brett(lenke,8000);}};
-   hentQR().then(()=>{const b=$("qr");if(!b)return;const q=qrcode(0,"M");q.addData(lenke);q.make();const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;b.innerHTML=`<svg class="qr" viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR-kode til spillet"><path fill="#2a1616" d="${d}"/></svg>`;}).catch(()=>{});}
- }
- brikker();
+const vert = () => !!G;
+const stor = () => vert() && V.tv;
+const topplinje = t => `<div class="topp"><span>${t}</span><span id="mp">${V.meg && V.fase !== "lobby" ? pent(V.fase === "svar" || V.fase === "fasit" ? V.meg.poeng : V.meg.poeng) + " poeng" : ""}</span><button id="av" aria-label="Avslutt spillet">✕</button></div>`;
+function koblAv() { let b = $("av"), t; if (b)
+    b.onclick = () => { if (b.dataset.k)
+        return G ? avslutt("") : ut(""); b.dataset.k = 1; b.textContent = "Avslutte?"; clearTimeout(t); t = setTimeout(() => { b.textContent = "✕"; delete b.dataset.k; }, 3000); }; }
+const venter = () => V.sjef ? `${esc(V.sjef)} styrer spillet` : "Venter på verten …";
+const bunn = (tekst, mer = "") => `<div class="bunn">${V.styr ? `<button class="btn" id="vd">${tekst}</button>` : ""}${!V.styr || stor() ? `<p class="midt vent" id="ve">${venter()}</p>` : ""}${mer}</div>`;
+const koblBunn = () => { if ($("vd")) {
+    $("vd").onclick = () => be("videre");
+    if (stor())
+        $("vd").focus({ preventScroll: true });
+} };
+const si = t => $("live").textContent = t;
+function lobby() {
+    const fil = !/^https?:/.test(location.protocol), adr = location.host + location.pathname.replace(/index\.html$/, ""), lenke = location.origin + location.pathname + "#" + V.kode;
+    const antall = V.styr ? `<fieldset class="antall"><legend>Antall saker</legend><div>${VALG.map(n => `<button type="button" data-n="${n}" aria-pressed="${n === V.ant}">${n || "Alle"}</button>`).join("")}</div></fieldset>` : "";
+    tegn(`${topplinje(stor() ? "Polyfuckup" : "Venterom")}<div class="lobby">${vert() ? `<div class="kort midt"><p style="font-weight:700">${fil ? "Legg filen på en nettside, så kan andre bli med med koden" : "Skann, eller åpne " + esc(adr)}</p><p class="kode">${esc(V.kode)}</p><div id="qr"></div>${fil || V.tv ? "" : `<button class="lenke" id="kop">Kopier lenke</button>`}</div>` : `<div class="kort midt"><h1 style="font-size:40px">Du er med!</h1><p style="margin-top:8px" id="ve2"></p></div>`}
+ <div class="midt venterom"><h2 id="ant" style="font-size:28px"></h2><ul class="brikker" id="br"></ul>${vert() && !V.tv ? `<p class="liten" style="margin-top:10px">Trykk på et navn for å ta spilleren ut.</p>` : ""}${stor() ? antall : ""}</div></div><div class="grow"></div>
+ ${stor() ? "" : antall}${V.styr ? `<p class="feil midt" id="lf" aria-live="polite"></p><div class="bunn"><button class="btn" id="go">Start</button>${stor() ? `<p class="midt vent" id="ve"></p>` : ""}</div>` : ""}`, stor());
+    koblAv();
+    app.querySelectorAll(".antall button").forEach(b => b.onclick = () => be("antall", +b.dataset.n));
+    if ($("go")) {
+        $("go").onclick = () => { if (!V.liste.length) {
+            $("lf").textContent = "Vent til minst én spiller er med.";
+            return;
+        } be("start"); };
+        if (stor())
+            $("go").focus({ preventScroll: true });
+    }
+    if (vert() && !fil) {
+        if ($("kop"))
+            $("kop").onclick = async () => { try {
+                await navigator.clipboard.writeText(lenke);
+                brett("Lenken er kopiert");
+            }
+            catch (e) {
+                brett(lenke, 8000);
+            } };
+        hentQR().then(() => { const b = $("qr"); if (!b)
+            return; const q = qrcode(0, "M"); q.addData(lenke); q.make(); const n = q.getModuleCount(); let d = ""; for (let y = 0; y < n; y++)
+            for (let x = 0; x < n; x++)
+                if (q.isDark(y, x))
+                    d += `M${x} ${y}h1v1h-1z`; b.innerHTML = `<svg class="qr" viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR-kode til spillet"><path fill="#2a1616" d="${d}"/></svg>`; }).catch(() => { });
+    }
+    brikker();
 }
-let sisteNavn="";
-function brikker(){
- const n=V.liste.length;$("ant").textContent=n?n===1?"1 spiller er med":n+" spillere er med":"Ingen er med ennå";if($("lf"))$("lf").textContent="";
- const ul=$("br"),har=new Map([...ul.children].map(e=>[e.dataset.n,e]));
- V.liste.forEach(p=>{let e=har.get(p.navn);if(!e){e=document.createElement("li");e.dataset.n=p.navn;const b=document.createElement(p.id&&p.id!=="vert"?"button":"span");b.className="brikke"+(p.meg?" meg":"");b.textContent=p.navn;
-   if(p.id&&p.id!=="vert")b.onclick=()=>{if(b.dataset.k)return fjern(p.id);b.dataset.k=1;b.textContent="Ta ut "+p.navn+"?";setTimeout(()=>{delete b.dataset.k;b.textContent=p.navn;},2500);};
-   e.append(b);ul.append(e);}har.delete(p.navn);});
- har.forEach(e=>e.remove());
+function brikker() {
+    const n = V.liste.length;
+    $("ant").textContent = n ? n === 1 ? "1 spiller er med" : n + " spillere er med" : "Ingen er med ennå";
+    if ($("lf"))
+        $("lf").textContent = "";
+    app.querySelectorAll(".antall button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === V.ant)));
+    if ($("ve2"))
+        $("ve2").textContent = V.styr ? "Du styrer spillet. Trykk start når alle er med." : V.sjef ? V.sjef + " styrer spillet." : "Spillet starter når verten trykker på start.";
+    if ($("ve"))
+        $("ve").textContent = V.sjef ? V.sjef + " styrer fra mobilen" : "Den første som blir med, styrer fra mobilen";
+    const ul = $("br"), har = new Map([...ul.children].map(e => [e.dataset.n, e]));
+    V.liste.forEach(p => {
+        let e = har.get(p.navn);
+        if (!e) {
+            e = document.createElement("li");
+            e.dataset.n = p.navn;
+            const b = document.createElement(p.id && p.id !== "vert" ? "button" : "span");
+            b.className = "brikke" + (p.meg ? " meg" : "");
+            b.textContent = p.navn;
+            if (p.id && p.id !== "vert")
+                b.onclick = () => { if (b.dataset.k)
+                    return fjern(p.id); b.dataset.k = 1; b.textContent = "Ta ut " + p.navn + "?"; setTimeout(() => { delete b.dataset.k; b.textContent = p.navn; }, 2500); };
+            e.append(b);
+            ul.append(e);
+        }
+        har.delete(p.navn);
+    });
+    har.forEach(e => e.remove());
 }
-function klar(){
- tegn(`${topplinje("")}<div class="klar"><h1 style="font-size:36px">Sitat ${V.n} av ${V.N}</h1><p class="tall" id="ned" aria-hidden="true">3</p><p style="font-weight:700;font-size:18px">Hvem sa det?</p></div>`,stor());koblAv();
+function klar() {
+    tegn(`${topplinje("")}<div class="klar"><h1 style="font-size:36px">Sak ${V.n} av ${V.N}</h1><p class="tall" id="ned" aria-hidden="true">3</p><p style="font-weight:700;font-size:18px">Hvilket parti?</p></div>`, stor());
+    koblAv();
 }
-const boble=()=>`<div class="boble"><p class="rolle">${esc(V.q.r)}${V.q.c?` <span>${esc(V.q.c)}</span>`:""}</p><p class="sitat">«${esc(V.q.t)}»</p></div>`;
-const bar=(til)=>`<div class="barboks"><div class="bar ${til?"":"stille"}" id="bar" ${til?`role="slider" tabindex="0" aria-label="Velg parti fra Rødt til Frp" aria-valuemin="1" aria-valuemax="9" aria-valuenow="5" aria-valuetext="Ikke valgt"`:`role="img" aria-label="Partiene fra Rødt til Frp"`}>${PARTI.map((p,k)=>`<div class="p" data-k="${k}" style="${farge(p)}">${logo(p)}</div>`).join("")}</div><div class="stemmer" id="sm" hidden></div></div>`;
-function velg(n){
- if(sendt||V?.fase!=="svar")return;valg=Math.max(0,Math.min(8,n));const p=PARTI[valg];
- const m=$("mk");m.className="merke fylt";m.style.cssText=farge(p);m.innerHTML=logo(p);$("vn").textContent=p[1];
- marker(valg);const b=$("bar");b.setAttribute("aria-valuenow",valg+1);b.setAttribute("aria-valuetext",p[1]);$("las").textContent="Lås "+p[1];$("sf").textContent="";
+const boble = () => `<div class="boble"><p class="rolle">${esc(V.q.r)}${V.q.c ? ` <span>${esc(V.q.c)}</span>` : ""}</p><p class="sitat${V.q.t.length > 62 ? " lang" : ""}">${esc(V.q.t)}</p></div>`;
+const bar = (til) => `<div class="barboks"><div class="bar ${til ? "" : "stille"}" id="bar" ${til ? `role="slider" tabindex="0" aria-label="Velg parti fra Rødt til Frp" aria-valuemin="1" aria-valuemax="9" aria-valuenow="5" aria-valuetext="Ikke valgt"` : `role="img" aria-label="Partiene fra Rødt til Frp"`}>${PARTI.map((p, k) => `<div class="p" data-k="${k}" style="${farge(p)}">${logo(p)}</div>`).join("")}</div><div class="stemmer" id="sm" hidden></div></div>`;
+function velg(n) {
+    if (sendt || (V === null || V === void 0 ? void 0 : V.fase) !== "svar")
+        return;
+    valg = Math.max(0, Math.min(8, n));
+    const p = PARTI[valg];
+    const m = $("mk");
+    m.className = "merke fylt";
+    m.style.cssText = farge(p);
+    m.innerHTML = logo(p);
+    $("vn").textContent = p[1];
+    marker(valg);
+    const b = $("bar");
+    b.setAttribute("aria-valuenow", valg + 1);
+    b.setAttribute("aria-valuetext", p[1]);
+    $("las").textContent = "Lås " + p[1];
+    $("sf").textContent = "";
 }
-function marker(n){$("bar").classList.add("valgt1");$("bar").querySelectorAll(".p").forEach(e=>e.classList.toggle("on",+e.dataset.k===n));}
-function sporsmal(){
- const spiller=!!V.meg;
- tegn(`${topplinje(`Sitat ${V.n} av ${V.N}`)}<div class="tid" id="tid"><i></i></div>${boble()}
- ${spiller?`<div class="velger"><button class="pil" id="v1" aria-label="Ett parti mot venstre">‹</button><div class="valgt"><div class="merke" id="mk" aria-hidden="true">?</div><span id="vn">Velg parti</span></div><button class="pil" id="v2" aria-label="Ett parti mot høyre">›</button></div>`:""}
- ${bar(spiller)}${spiller?`<p class="feil midt" id="sf" aria-live="polite"></p><button class="btn" id="las">Lås svaret</button>`:""}
- ${V.solo?"":`<p class="midt" style="font-weight:800;font-size:18px" id="sv"></p>`}
- ${vert()&&!V.solo?`<button class="lenke" id="na">Vis fasit nå</button>`:""}`,stor());
- koblAv();if($("na"))$("na").onclick=fasit;
- if(spiller){
-  const b=$("bar");let dra=false;const der=e=>{const r=b.getBoundingClientRect();velg(Math.floor((e.clientX-r.left)/r.width*9));};
-  b.addEventListener("pointerdown",e=>{dra=true;try{b.setPointerCapture(e.pointerId);}catch(x){}der(e);});b.addEventListener("pointermove",e=>{if(dra)der(e);});
-  ["pointerup","pointercancel"].forEach(t=>b.addEventListener(t,()=>dra=false));
-  const steg=d=>velg(valg===null?4:valg+d);
-  b.addEventListener("keydown",e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();steg(d);}else if(e.key==="Enter"){e.preventDefault();laas();}});
-  $("v1").onclick=()=>steg(-1);$("v2").onclick=()=>steg(1);$("las").onclick=laas;
-  if(sendt){sendt=false;velg(valg);sendt=true;laast();}
- }
- si(`Sitat ${V.n}. ${V.q.r}: ${V.q.t}`);oppdater();
+function marker(n) { $("bar").classList.add("valgt1"); $("bar").querySelectorAll(".p").forEach(e => e.classList.toggle("on", +e.dataset.k === n)); }
+function sporsmal() {
+    const spiller = !!V.meg;
+    tegn(`${topplinje(`Sak ${V.n} av ${V.N}`)}<div class="tid" id="tid"><i></i></div>${boble()}
+ ${spiller ? `<div class="velger"><button class="pil" id="v1" aria-label="Ett parti mot venstre">‹</button><div class="valgt"><div class="merke" id="mk" aria-hidden="true">?</div><span id="vn">Velg parti</span></div><button class="pil" id="v2" aria-label="Ett parti mot høyre">›</button></div>` : ""}
+ ${bar(spiller)}${spiller ? `<p class="feil midt" id="sf" aria-live="polite"></p><button class="btn" id="las">Lås svaret</button>` : ""}
+ ${V.solo ? "" : `<p class="midt" style="font-weight:800;font-size:18px" id="sv"></p>`}${stor() ? `<ul class="brikker" id="hv"></ul>` : ""}
+ ${V.styr && !V.solo && !stor() ? `<button class="lenke" id="na">Vis fasit nå</button>` : ""}`, stor());
+    koblAv();
+    if ($("na"))
+        $("na").onclick = () => be("fasit");
+    if (spiller) {
+        const b = $("bar");
+        let dra = false;
+        const der = e => { const r = b.getBoundingClientRect(); velg(Math.floor((e.clientX - r.left) / r.width * 9)); };
+        b.addEventListener("pointerdown", e => { dra = true; try {
+            b.setPointerCapture(e.pointerId);
+        }
+        catch (x) { } der(e); });
+        b.addEventListener("pointermove", e => { if (dra)
+            der(e); });
+        ["pointerup", "pointercancel"].forEach(t => b.addEventListener(t, () => dra = false));
+        const steg = d => velg(valg === null ? 4 : valg + d);
+        b.addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (d) {
+            e.preventDefault();
+            steg(d);
+        }
+        else if (e.key === "Enter") {
+            e.preventDefault();
+            laas();
+        } });
+        $("v1").onclick = () => steg(-1);
+        $("v2").onclick = () => steg(1);
+        $("las").onclick = laas;
+        if (sendt) {
+            sendt = false;
+            velg(valg);
+            sendt = true;
+            laast();
+        }
+        else if (valg !== null)
+            velg(valg);
+    }
+    si(`Sak ${V.n}. ${V.q.r}: ${V.q.t}`);
+    oppdater();
 }
-function laast(){$("las").hidden=true;$("v1").style.visibility=$("v2").style.visibility="hidden";$("bar").classList.add("stille");}
-function laas(){
- if(sendt||V?.fase!=="svar")return;if(valg===null){$("sf").textContent="Velg et parti først.";return;}
- sendt=true;laast();if(G)svar("vert",valg,V.n);else send(K?.conn,{t:"svar",n:valg,r:V.n});
+function laast() { $("las").hidden = true; $("v1").style.visibility = $("v2").style.visibility = "hidden"; $("bar").classList.add("stille"); }
+function laas() {
+    if (sendt || (V === null || V === void 0 ? void 0 : V.fase) !== "svar")
+        return;
+    if (valg === null) {
+        $("sf").textContent = "Velg et parti først.";
+        return;
+    }
+    sendt = true;
+    laast();
+    if (G)
+        svar("vert", valg, V.n);
+    else
+        send(K === null || K === void 0 ? void 0 : K.conn, { t: "svar", n: valg, r: V.n });
 }
-function oppdater(){
- if(V.fase==="lobby")brikker();
- if(V.fase==="svar"){
-  if($("sv"))$("sv").textContent=`${V.svart} av ${V.antall} har svart`;
-  if(V.meg&&sendt&&V.meg.svar===null&&K)send(K.conn,{t:"svar",n:valg,r:V.n});
- }
+function oppdater() {
+    if (V.fase === "lobby")
+        brikker();
+    else if ($("ve"))
+        $("ve").textContent = V.sjef ? V.sjef + " styrer spillet" : "Venter på verten …";
+    if (V.fase === "svar") {
+        if ($("sv"))
+            $("sv").textContent = `${V.svart} av ${V.antall} har svart`;
+        if ($("hv"))
+            $("hv").innerHTML = V.liste.map(p => `<li class="brikke${p.har ? " ferdig" : ""}${p.on ? "" : " av"}">${esc(p.navn)}</li>`).join("");
+        if (V.meg && sendt && V.meg.svar === null && K)
+            send(K.conn, { t: "svar", n: valg, r: V.n });
+    }
 }
-setInterval(()=>{
- if(!V)return;const ig=slutt-performance.now();
- if(V.fase==="klar"&&$("ned")){const t=String(Math.max(1,Math.ceil(ig/1000)));if($("ned").textContent!==t)$("ned").textContent=t;}
- if(V.fase==="svar"&&$("tid")){const a=Math.max(0,Math.min(1,ig/TID));$("tid").firstChild.style.transform=`scaleX(${a})`;$("tid").classList.toggle("rask",ig<8000);
-  if(ig<=0&&V.meg&&!sendt){if(valg!==null)laas();else{sendt=true;laast();$("sf").textContent="Tiden gikk ut.";}}}
-},100);
-
-function visFasit(){
- const f=V.f,p=PARTI[f.a],m=V.meg,d=m&&m.svar!==null?Math.abs(m.svar-f.a):null;
- const dom=!m?"":d===null?"Tiden gikk ut":d===0?"Blink!":d===1?"Ett parti unna":d+" partier unna";
- const trygg=/^https:\/\//.test(f.u)?f.u:"";
- tegn(`${topplinje(`Sitat ${V.n} av ${V.N}`)}${m?`<div class="dom ${d===0?"blink":""}"><div><b>${dom}</b>${d?`<br>Du svarte ${PARTI[m.svar][1]}`:""}</div><span class="pt">+${pent(m.fikk)}</span></div>`:""}
+setInterval(() => {
+    if (!V)
+        return;
+    const ig = slutt - performance.now();
+    if (V.fase === "klar" && $("ned")) {
+        const t = String(Math.max(1, Math.ceil(ig / 1000)));
+        if ($("ned").textContent !== t)
+            $("ned").textContent = t;
+    }
+    if (V.fase === "svar" && $("tid")) {
+        const a = Math.max(0, Math.min(1, ig / TID));
+        $("tid").firstChild.style.transform = `scaleX(${a})`;
+        $("tid").classList.toggle("rask", ig < 8000);
+        if (ig <= 0 && V.meg && !sendt) {
+            if (valg !== null)
+                laas();
+            else {
+                sendt = true;
+                laast();
+                $("sf").textContent = "Tiden gikk ut.";
+            }
+        }
+    }
+}, 100);
+function visFasit() {
+    const f = V.f, p = PARTI[f.a], m = V.meg, d = m && m.svar !== null ? Math.abs(m.svar - f.a) : null;
+    const dom = !m ? "" : d === null ? "Tiden gikk ut" : d === 0 ? "Blink!" : d === 1 ? "Ett parti unna" : d + " partier unna";
+    const trygg = /^https:\/\//.test(f.u) ? f.u : "", mangler = /^⚠\s*/.test(f.e), tekst = f.e.replace(/^⚠\s*/, "");
+    tegn(`${topplinje(`Sak ${V.n} av ${V.N}`)}${m ? `<div class="dom ${d === 0 ? "blink" : ""}"><div><b>${dom}</b>${d ? `<br>Du svarte ${PARTI[m.svar][1]}` : ""}</div><span class="pt">+${pent(m.fikk)}</span></div>` : ""}
  ${bar(false)}
- <div class="kort"><div class="fasit"><div class="merke fylt" style="${farge(p)}" aria-hidden="true">${logo(p)}</div><h2>${esc(f.w)}</h2></div><p style="font-weight:700;margin-bottom:8px">«${esc(V.q.t)}»</p><p>${esc(f.e)}</p>${trygg?`<p style="margin-top:8px"><a href="${esc(trygg)}" target="_blank" rel="noopener">Kilde: ${esc(f.s)}</a></p>`:""}</div>
- <div class="grow"></div>${bunn(V.n===V.N?(V.solo?"Se resultatet":"Se hvem som vant"):V.solo?"Neste sitat":"Vis stillingen")}`,stor());
- marker(f.a);if(!V.solo){const s=$("sm");s.hidden=false;s.innerHTML=f.st.map((n,k)=>`<span aria-label="${n} svarte ${PARTI[k][1]}">${+n||""}</span>`).join("");}
- koblAv();koblBunn();si(`Fasit: ${f.w}. ${dom}`);if(d===0)konfetti(26);
+ <div class="kort fk"><div class="fasit"><div class="merke fylt" style="${farge(p)}" aria-hidden="true">${logo(p)}</div><h2>${FULLT[f.a]}</h2></div><p class="rolle">${esc(V.q.r)}${V.q.c ? ` <span>${esc(V.q.c)}</span>` : ""}</p><p class="gjentatt">${esc(V.q.t)}</p>${tekst ? `<p class="forkl">${mangler ? `<b class="obs">Merk:</b> ` : ""}${esc(tekst)}</p>` : ""}${trygg && !stor() ? `<p style="margin-top:8px"><a href="${esc(trygg)}" target="_blank" rel="noopener">${esc(f.s)}</a></p>` : ""}</div>
+ <div class="grow"></div>${bunn(V.n === V.N ? (V.solo ? "Se resultatet" : "Se hvem som vant") : V.solo ? "Neste sak" : "Vis stillingen", stor() ? `<p class="blinkere">${f.blink.length ? "Blink: " + esc(f.blink.length > 3 ? f.blink.length + " spillere" : og(f.blink)) : "Ingen traff blink"}</p>` : "")}`, stor());
+    marker(f.a);
+    if (!V.solo) {
+        const s = $("sm");
+        s.hidden = false;
+        s.innerHTML = f.st.map((n, k) => `<span aria-label="${n} svarte ${PARTI[k][1]}">${+n || ""}</span>`).join("");
+    }
+    koblAv();
+    koblBunn();
+    si(`Fasit: ${FULLT[f.a]}. ${dom}`);
+    if (d === 0)
+        konfetti(26);
 }
-function rad(p,maks,k){
- const fl=p.flytt>0?`<small class="opp">▲ ${+p.flytt}</small>`:p.flytt<0?`<small class="ned">▼ ${-p.flytt}</small>`:"";
- return `<li class="${p.meg?"meg":""}" style="animation-delay:${k*70}ms"><span class="fyll" data-b="${(p.poeng/maks*100).toFixed(1)}" style="width:${(p.for/maks*100).toFixed(1)}%"></span><span class="nr">${+p.plass}</span><span class="hvem">${esc(p.navn)}${V.fase==="tavle"?fl:""}</span><span class="sum">${pent(p.poeng)}${V.fase==="tavle"?`<small>+${pent(p.fikk)}</small>`:""}</span></li>`;
+function rad(p, maks, k) {
+    const fl = p.flytt > 0 ? `<small class="opp">▲ ${+p.flytt}</small>` : p.flytt < 0 ? `<small class="ned">▼ ${-p.flytt}</small>` : "";
+    return `<li class="${p.meg ? "meg" : ""}" style="animation-delay:${k * 70}ms"><span class="fyll" data-b="${(p.poeng / maks * 100).toFixed(1)}" style="width:${(p.for / maks * 100).toFixed(1)}%"></span><span class="nr">${+p.plass}</span><span class="hvem">${esc(p.navn)}${V.fase === "tavle" ? fl : ""}</span><span class="sum">${pent(p.poeng)}${V.fase === "tavle" ? `<small>+${pent(p.fikk)}</small>` : ""}</span></li>`;
 }
-const fyll=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll(".fyll").forEach(e=>e.style.width=e.dataset.b+"%")));
-function oppsummer(){
- const L=V.liste,topp=L.filter(p=>p.plass===1),navn=topp.map(p=>p.navn);
- let h,u="";
- if(!L.length)h="Ingen spillere";
- else if(topp.length===1){h=navn[0]+" leder";if(L[1])u=`${pent(L[0].poeng-L[1].poeng)} poeng foran ${L[1].navn}`;}
- else{h=topp.length>3?topp.length+" deler ledelsen":og(navn)+" deler ledelsen";u=pent(L[0].poeng)+" poeng hver";}
- const m=L.find(p=>p.meg);if(m&&m.plass>1){const over=[...L].reverse().find(p=>p.poeng>m.poeng);u=`Du er nummer ${m.plass}, ${pent(over.poeng-m.poeng)} poeng bak ${over.navn}`;}
- return[h,u];
+const fyll = () => requestAnimationFrame(() => requestAnimationFrame(() => app.querySelectorAll(".fyll").forEach(e => e.style.width = e.dataset.b + "%")));
+function oppsummer() {
+    const L = V.liste, topp = L.filter(p => p.plass === 1), navn = topp.map(p => p.navn);
+    let h, u = "";
+    if (!L.length)
+        h = "Ingen spillere";
+    else if (topp.length === 1) {
+        h = navn[0] + " leder";
+        if (L[1])
+            u = `${pent(L[0].poeng - L[1].poeng)} poeng foran ${L[1].navn}`;
+    }
+    else {
+        h = topp.length > 3 ? topp.length + " deler ledelsen" : og(navn) + " deler ledelsen";
+        u = pent(L[0].poeng) + " poeng hver";
+    }
+    const m = L.find(p => p.meg);
+    if (m && m.plass > 1) {
+        const over = [...L].reverse().find(p => p.poeng > m.poeng);
+        u = `Du er nummer ${m.plass}, ${pent(over.poeng - m.poeng)} poeng bak ${over.navn}`;
+    }
+    return [h, u];
 }
-function tavle(){
- const [h,u]=oppsummer(),L=V.liste,maks=Math.max(1,...L.map(p=>p.poeng)),topp=L.slice(0,5),m=L.findIndex(p=>p.meg);if(m>4)topp.push(L[m]);
- tegn(`${topplinje(`Etter ${V.n} av ${V.N}`)}<div><h1 class="leder">${esc(h)}</h1><p style="font-weight:700;font-size:18px;margin-top:6px">${esc(u)}</p></div><ol class="tavle">${topp.map((p,k)=>rad(p,maks,k)).join("")}</ol><div class="grow"></div>${bunn("Neste sitat")}`,stor());
- koblAv();koblBunn();fyll();si(h+". "+u);
+function tavle() {
+    const [h, u] = oppsummer(), L = V.liste, maks = Math.max(1, ...L.map(p => p.poeng)), topp = L.slice(0, stor() ? 6 : 5), m = L.findIndex(p => p.meg);
+    if (m > 4)
+        topp.push(L[m]);
+    tegn(`${topplinje(`Etter ${V.n} av ${V.N}`)}<div><h1 class="leder">${esc(h)}</h1><p style="font-weight:700;font-size:18px;margin-top:6px">${esc(u)}</p></div><ol class="tavle">${topp.map((p, k) => rad(p, maks, k)).join("")}</ol><div class="grow"></div>${bunn("Neste sak")}`, stor());
+    koblAv();
+    koblBunn();
+    fyll();
+    si(h + ". " + u);
 }
-function pall(){
- const L=V.liste;
- if(V.solo){const s=V.meg.poeng,a=s/(V.N*1000);
-  tegn(`${topplinje("Ferdig")}<div class="klar"><h1 style="font-size:88px">${pent(s)}</h1><p style="font-weight:700">av ${pent(V.N*1000)} mulige poeng</p><p style="font-size:20px;font-weight:700">${a>=.8?"Du burde vært politisk kommentator.":a>=.5?"Solid politisk teft.":a>=.25?"Du har fulgt med litt.":"Dette var en ekte polyfuckup."}</p></div>${bunn("Spill igjen")}`);koblAv();koblBunn();return;}
- const v=L.filter(p=>p.plass===1).map(p=>p.navn),h=v.length>1?og(v)+" vant!":(v[0]||"Ingen")+" vant!",kl=[["#8c1236",150],["#2374c4",108],["#2f6b1a",76]];
- const k=i=>L[i]?`<div><p class="n">${esc(L[i].navn)}</p><p class="s">${pent(L[i].poeng)}</p><div class="kloss" style="background:${kl[L[i].plass-1][0]};height:${kl[L[i].plass-1][1]}px;animation-delay:${(2-i)*250}ms">${L[i].plass}</div></div>`:"<div></div>";
- const maks=Math.max(1,...L.map(p=>p.poeng));
- tegn(`${topplinje("Sluttresultat")}<h1 class="leder midt">${esc(h)}</h1><div class="pall">${k(1)}${k(0)}${k(2)}</div>${L.length>3?`<ol class="tavle">${L.slice(3).map((p,n)=>rad(p,maks,n)).join("")}</ol>`:""}<div class="grow"></div>${bunn("Spill igjen")}`,stor());
- koblAv();koblBunn();fyll();konfetti(60);si(h);
+function pall() {
+    const L = V.liste;
+    if (V.solo) {
+        const s = V.meg.poeng, a = s / (V.N * 1000);
+        tegn(`${topplinje("Ferdig")}<div class="klar"><h1 style="font-size:88px">${pent(s)}</h1><p style="font-weight:700">av ${pent(V.N * 1000)} mulige poeng</p><p style="font-size:20px;font-weight:700">${a >= .8 ? "Du burde vært politisk kommentator." : a >= .5 ? "Solid politisk teft." : a >= .25 ? "Du har fulgt med litt." : "Dette var en ekte polyfuckup."}</p></div>${bunn("Spill igjen")}`);
+        koblAv();
+        koblBunn();
+        return;
+    }
+    const v = L.filter(p => p.plass === 1).map(p => p.navn), h = v.length > 1 ? og(v) + " vant!" : (v[0] || "Ingen") + " vant!", kl = [["#8c1236", 150], ["#2374c4", 108], ["#2f6b1a", 76]];
+    const k = i => L[i] ? `<div><p class="n">${esc(L[i].navn)}</p><p class="s">${pent(L[i].poeng)}</p><div class="kloss" style="background:${kl[L[i].plass - 1][0]};height:${kl[L[i].plass - 1][1]}px;animation-delay:${(2 - i) * 250}ms">${L[i].plass}</div></div>` : "<div></div>";
+    const maks = Math.max(1, ...L.map(p => p.poeng));
+    tegn(`${topplinje("Sluttresultat")}<h1 class="leder midt">${esc(h)}</h1><div class="pall">${k(1)}${k(0)}${k(2)}</div>${L.length > 3 ? `<ol class="tavle">${L.slice(3).map((p, n) => rad(p, maks, n)).join("")}</ol>` : ""}<div class="grow"></div>${bunn("Spill igjen")}`, stor());
+    koblAv();
+    koblBunn();
+    fyll();
+    konfetti(60);
+    si(h);
 }
-function konfetti(n){
- if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const d=document.createElement("div");d.className="konf";d.setAttribute("aria-hidden","true");
- d.innerHTML=Array.from({length:n},()=>`<i style="left:${tilfeldig(100)}%;background:${["#8c1236","#fff","#2374c4","#2f6b1a","#d12f2f"][tilfeldig(5)]};animation-delay:${tilfeldig(700)}ms"></i>`).join("");document.body.append(d);setTimeout(()=>d.remove(),3700);
+function konfetti(n) {
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches)
+        return;
+    const d = document.createElement("div");
+    d.className = "konf";
+    d.setAttribute("aria-hidden", "true");
+    d.innerHTML = Array.from({ length: n }, () => `<i style="left:${tilfeldig(100)}%;background:${["#8c1236", "#fff", "#2374c4", "#2f6b1a", "#d12f2f"][tilfeldig(5)]};animation-delay:${tilfeldig(700)}ms"></i>`).join("");
+    document.body.append(d);
+    setTimeout(() => d.remove(), 3700);
 }
 hjem();
 </script>
